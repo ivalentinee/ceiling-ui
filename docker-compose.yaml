@@ -1,0 +1,16 @@
+version: "3"
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    image: ceiling-ui/web
+    ports:
+      - "4000:4000"
+    volumes: &web-volumes
+      - ./:/app
+    environment: &web-environment
+      MIX_ENV: null
+      NODE_ENV: development
+    user: '1000:1000'
