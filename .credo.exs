@@ -10,6 +10,7 @@
           ~r"/_build/",
           ~r"/deps/",
           "test/support/*.ex",
+          "lib/ceiling_ui_web/components/core_components.ex"
         ]
       },
       checks: [

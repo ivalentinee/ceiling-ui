@@ -1,11 +1,14 @@
-defmodule CeilingUI.Scene.Frame.Line.Segment do
+defmodule CeilingUI.Models.Scene.Frame.Line.Segment do
   use Ecto.Schema
 
   import Ecto.Changeset
 
   @color_min 0
   @color_max 255
-  @color_validation_params [greater_than_or_equal_to: @color_min, less_than_or_equal_to: @color_max]
+  @color_validation_params [
+    greater_than_or_equal_to: @color_min,
+    less_than_or_equal_to: @color_max
+  ]
 
   embedded_schema do
     field(:r, :integer)

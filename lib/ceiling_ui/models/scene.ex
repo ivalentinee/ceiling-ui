@@ -1,18 +1,22 @@
-defmodule CeilingUI.Scene do
+defmodule CeilingUI.Models.Scene do
   use Ecto.Schema
 
   import Ecto.Changeset
 
+  @primary_key false
+
   embedded_schema do
     field(:name, :string)
+    field(:frame_delay_ms, :integer)
 
-    embeds_many :frames, CeilingUI.Scene.Frame
+    embeds_many(:frames, CeilingUI.Models.Scene.Frame)
   end
 
   def changeset(struct, params) do
     struct
     |> cast(params, [:name])
-    |> cast_embed(:frames)
+    |> cast_embed(:frames, required: true)
     |> validate_required([:name])
+    |> validate_number(:frame_delay_ms, greater_than: 0)
   end
 end

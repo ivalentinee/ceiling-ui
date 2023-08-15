@@ -7,6 +7,8 @@ config :ceiling_ui, CeilingUIWeb.Endpoint,
   secret_key_base: "kJvcoz1dFXp6SDgvtg3wmIjy/Zg2DxrxwIOyh8sgPiWH1stmw/89I3Omo8bmEQm3",
   server: false
 
+config :ceiling_ui, :scene_path, "test/support/data/scenes"
+
 # Print only warnings and errors during test
 config :logger, level: :warning
 

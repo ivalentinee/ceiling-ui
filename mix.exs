@@ -13,9 +13,6 @@ defmodule CeilingUI.MixProject do
     ]
   end
 
-  # Configuration for the OTP application.
-  #
-  # Type `mix help compile.app` for more information.
   def application do
     [
       mod: {CeilingUI.Application, []},
@@ -23,13 +20,9 @@ defmodule CeilingUI.MixProject do
     ]
   end
 
-  # Specifies which paths to compile per environment.
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_), do: ["lib"]
 
-  # Specifies your project dependencies.
-  #
-  # Type `mix help deps` for examples and options.
   defp deps do
     [
       {:phoenix, "~> 1.7.7"},
@@ -48,15 +41,12 @@ defmodule CeilingUI.MixProject do
     ]
   end
 
-  # Aliases are shortcuts or tasks specific to the current project.
-  # For example, to install project dependencies and perform other setup tasks, run:
-  #
-  #     $ mix setup
-  #
-  # See the documentation for `Mix` for more info on aliases.
+  def cli, do: [preferred_envs: [paranoid: :test]]
+
   defp aliases do
     [
       setup: ["deps.get", "assets.setup", "assets.build"],
+      paranoid: ["test", "credo", "format --check-formatted"],
       "assets.setup": ["esbuild.install --if-missing"],
       "assets.build": ["esbuild default"],
       "assets.deploy": ["esbuild default --minify", "phx.digest"]

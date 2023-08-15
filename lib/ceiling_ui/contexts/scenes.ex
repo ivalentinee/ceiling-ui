@@ -1,0 +1,22 @@
+defmodule CeilingUI.Contexts.Scenes do
+  require Logger
+
+  alias CeilingUI.EtsStorage.Scenes, as: SceneEtsStorage
+  alias CeilingUI.FileStorage.Scenes, as: SceneFileStorage
+
+  def all do
+    SceneEtsStorage.all()
+  end
+
+  def load_all do
+    scene_dir_path = Application.get_env(:ceiling_ui, :scene_path)
+
+    case SceneFileStorage.load_all(scene_dir_path) do
+      {:ok, scenes} ->
+        Enum.each(scenes, &SceneEtsStorage.add/1)
+
+      {:error, error} ->
+        Logger.warning("Failed to load scenes from filesystem: #{inspect(error)}")
+    end
+  end
+end
