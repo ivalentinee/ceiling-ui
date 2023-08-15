@@ -1,0 +1,17 @@
+{
+  "name": "basic scene",
+  "frames": [
+    {
+      "vertical_lines": [
+        {
+          "segments": [{ "r": 255, "g": 0, "b": 0 }]
+        }
+      ],
+      "horizontal_lines": [
+        {
+          "segments": [{ "r": 0, "g": 0, "b": 255 }]
+        }
+      ]
+    }
+  ]
+}
