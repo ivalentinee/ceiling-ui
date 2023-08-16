@@ -7,6 +7,8 @@ defmodule CeilingUI.Application do
       CeilingUIWeb.Telemetry,
       {Phoenix.PubSub, name: CeilingUI.PubSub},
       CeilingUI.EtsStorage.Scenes,
+      CeilingUI.Services.LGBT50.SceneRunner,
+      CeilingUI.Services.LGBT50.Transmitter,
       CeilingUIWeb.Endpoint
     ]
 

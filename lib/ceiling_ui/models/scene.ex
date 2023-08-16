@@ -7,7 +7,7 @@ defmodule CeilingUI.Models.Scene do
 
   embedded_schema do
     field(:name, :string)
-    field(:frame_delay_ms, :integer)
+    field(:frame_timeout_ms, :integer)
 
     embeds_many(:frames, CeilingUI.Models.Scene.Frame)
   end
@@ -17,6 +17,6 @@ defmodule CeilingUI.Models.Scene do
     |> cast(params, [:name])
     |> cast_embed(:frames, required: true)
     |> validate_required([:name])
-    |> validate_number(:frame_delay_ms, greater_than: 0)
+    |> validate_number(:frame_timeout_ms, greater_than: 0)
   end
 end

@@ -4,7 +4,7 @@ defmodule CeilingUI.EtsStorage.Scenes do
   alias CeilingUI.Models.Scene
 
   def start_link(_) do
-    GenServer.start_link(__MODULE__, nil)
+    GenServer.start_link(__MODULE__, nil, name: __MODULE__)
   end
 
   @impl true
