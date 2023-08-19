@@ -11,7 +11,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
 
     %CompiledScene{
       name: scene.name,
-      frame_timeout_ms: scene.frame_timeout_ms || default_frame_timeout(),
+      frame_timeout_ms: frame_timeout(scene),
       frames: compiled_frames
     }
   end
@@ -31,6 +31,21 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
     }
   end
 
+  defp frame_timeout(%Scene{} = scene) do
+    if scene.frame_timeout_ms do
+      if scene.frame_timeout_ms > min_frame_timeout() do
+        scene.frame_timeout_ms
+      else
+        min_frame_timeout()
+      end
+    else
+      default_frame_timeout()
+    end
+  end
+
   defp default_frame_timeout,
     do: Application.get_env(:ceiling_ui, :lgbt_50)[:default_frame_timeout]
+
+  defp min_frame_timeout,
+    do: Application.get_env(:ceiling_ui, :lgbt_50)[:min_frame_timeout]
 end

@@ -3,9 +3,18 @@ defmodule CeilingUI.Contexts.Scenes do
 
   alias CeilingUI.EtsStorage.Scenes, as: SceneEtsStorage
   alias CeilingUI.FileStorage.Scenes, as: SceneFileStorage
+  alias CeilingUI.Services.LGBT50.SceneRunner
 
   def all do
     SceneEtsStorage.all()
+  end
+
+  def run(scene_name) when is_binary(scene_name) do
+    scene = SceneEtsStorage.find(scene_name)
+
+    if scene do
+      SceneRunner.run_scene(scene)
+    end
   end
 
   def load_all do

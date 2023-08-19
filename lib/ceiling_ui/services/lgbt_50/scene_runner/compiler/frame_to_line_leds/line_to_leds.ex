@@ -17,12 +17,13 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs.LineToL
     for _ <- 1..segment_led_count, do: {r, g, b}
   end
 
-  defp pad_segments_to_count(segments, segment_count) when is_list(segments) do
+  defp pad_segments_to_count(segments, segment_count)
+       when is_list(segments) and is_integer(segment_count) do
     if Enum.count(segments) >= segment_count do
       Enum.take(segments, segment_count)
     else
       unlit_segments =
-        for _ <- segment_count - Enum.count(segments), do: %Segment{r: 0, g: 0, b: 0}
+        for _ <- 0..(segment_count - Enum.count(segments)), do: %Segment{r: 0, g: 0, b: 0}
 
       segments ++ unlit_segments
     end

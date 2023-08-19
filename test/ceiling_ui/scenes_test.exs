@@ -2,9 +2,90 @@ defmodule CeilingUI.ScenesTest do
   use ExUnit.Case
 
   alias CeilingUI.Contexts.Scenes
+  alias CeilingUI.Test.Services.LGBT50.Transmitter, as: TestTransmitter
+
+  @color_count 3
+
+  setup do
+    TestTransmitter.start_link(self())
+
+    on_exit(fn ->
+      pid = Process.whereis(TestTransmitter)
+      if pid, do: Process.exit(pid, :kill)
+    end)
+
+    :ok
+  end
 
   test "Loads scenes from files without errors", _ do
     Scenes.load_all()
     assert Enum.count(Scenes.all()) == 1
   end
+
+  test "Runs a scene", _ do
+    Scenes.load_all()
+
+    Scenes.run("basic scene")
+    assert {:ok, full_message} = TestTransmitter.wait_for_commit()
+
+    messages = parse_messages(full_message)
+    assert Enum.count(messages) == expected_message_count()
+
+    second_line_second_chunk_r_message =
+      Enum.at(messages, (vertical_message_chunk_count() + 1) * @color_count)
+
+    assert Enum.count(second_line_second_chunk_r_message) == 50 + 3
+    assert Enum.at(second_line_second_chunk_r_message, 0) == ?r
+    assert Enum.at(second_line_second_chunk_r_message, 1) == 1
+    assert Enum.at(second_line_second_chunk_r_message, 2) == 1
+    assert Enum.slice(second_line_second_chunk_r_message, 3, 11) == for(_ <- 1..11, do: 0)
+    assert Enum.slice(second_line_second_chunk_r_message, 14, 39) == for(_ <- 1..39, do: 20)
+  end
+
+  def parse_messages(full_message) when is_list(full_message) do
+    full_message
+    |> Enum.reverse()
+    |> Enum.reject(&(&1 == ?]))
+    |> Enum.reduce([[]], fn char, [message | messages] ->
+      if char == ?[ do
+        [[] | [message | messages]]
+      else
+        [[char | message] | messages]
+      end
+    end)
+    |> Enum.reject(&(&1 == []))
+  end
+
+  defp expected_message_count do
+    expected_vertical_message_count =
+      vertical_line_count() * vertical_message_chunk_count() * @color_count
+
+    expected_horizontal_message_count =
+      horizontal_line_count() * horizontal_message_chunk_count() * @color_count
+
+    expected_vertical_message_count + expected_horizontal_message_count
+  end
+
+  defp vertical_message_chunk_count do
+    ceil(vertical_line_led_count() / max_led_per_message())
+  end
+
+  defp horizontal_message_chunk_count do
+    ceil(horizontal_line_led_count() / max_led_per_message())
+  end
+
+  defp vertical_line_count,
+    do: Application.get_env(:ceiling_ui, :lgbt_50)[:vertical_line_count]
+
+  defp horizontal_line_count,
+    do: Application.get_env(:ceiling_ui, :lgbt_50)[:vertical_line_count]
+
+  defp vertical_line_led_count,
+    do: Application.get_env(:ceiling_ui, :lgbt_50)[:vertical_line_led_count]
+
+  defp horizontal_line_led_count,
+    do: Application.get_env(:ceiling_ui, :lgbt_50)[:horizontal_line_led_count]
+
+  defp max_led_per_message,
+    do: Application.get_env(:ceiling_ui, :lgbt_50)[:max_led_per_message]
 end
