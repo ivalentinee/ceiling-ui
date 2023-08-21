@@ -16,7 +16,7 @@ config :logger, level: :warning
 config :phoenix, :plug_init_mode, :runtime
 
 config :ceiling_ui, :lgbt_50,
-  default_frame_timeout: 1000,
+  default_frame_timeout: 15,
   vertical_line_count: 3,
   horizontal_line_count: 3,
   vertical_line_led_count: 120,

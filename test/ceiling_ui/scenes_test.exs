@@ -40,9 +40,40 @@ defmodule CeilingUI.ScenesTest do
     assert Enum.at(second_line_second_chunk_r_message, 2) == 1
     assert Enum.slice(second_line_second_chunk_r_message, 3, 11) == for(_ <- 1..11, do: 0)
     assert Enum.slice(second_line_second_chunk_r_message, 14, 39) == for(_ <- 1..39, do: 20)
+
+    assert {:ok, second_full_message} = TestTransmitter.wait_for_commit()
+
+    messages = parse_messages(second_full_message)
+    assert Enum.count(messages) == expected_message_count()
+
+    second_line_second_chunk_b_message =
+      Enum.at(messages, (vertical_message_chunk_count() + 1) * @color_count + 2)
+
+    assert Enum.count(second_line_second_chunk_b_message) == 50 + 3
+    assert Enum.at(second_line_second_chunk_b_message, 0) == ?b
+    assert Enum.at(second_line_second_chunk_b_message, 1) == 1
+    assert Enum.at(second_line_second_chunk_b_message, 2) == 1
+    assert Enum.slice(second_line_second_chunk_b_message, 3, 11) == for(_ <- 1..11, do: 0)
+    assert Enum.slice(second_line_second_chunk_b_message, 14, 39) == for(_ <- 1..39, do: 20)
+
+    assert {:ok, _third_full_message} = TestTransmitter.wait_for_commit()
   end
 
-  def parse_messages(full_message) when is_list(full_message) do
+  test "Changes a scene", _ do
+    Scenes.load_all()
+
+    Scenes.run("basic scene")
+    assert {:ok, _first_full_message} = TestTransmitter.wait_for_commit()
+    assert {:ok, _second_full_message} = TestTransmitter.wait_for_commit()
+    assert {:ok, _third_full_message} = TestTransmitter.wait_for_commit()
+
+    Scenes.run("basic scene")
+    assert {:ok, _first_changed_full_message} = TestTransmitter.wait_for_commit()
+    assert {:ok, _second_changed_full_message} = TestTransmitter.wait_for_commit()
+    assert {:ok, _third_changed_full_message} = TestTransmitter.wait_for_commit()
+  end
+
+  defp parse_messages(full_message) when is_list(full_message) do
     full_message
     |> Enum.reverse()
     |> Enum.reject(&(&1 == ?]))

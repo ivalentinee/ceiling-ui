@@ -4,6 +4,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
   alias CeilingUI.Models.CompiledScene
   alias CeilingUI.Models.Scene
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler
+  alias CeilingUI.Services.LGBT50.SceneRunner.Timer
 
   @transmitter Application.compile_env(
                  :ceiling_ui,
@@ -24,34 +25,42 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
     GenServer.cast(__MODULE__, {:run, scene})
   end
 
-  defp run_frame do
-    GenServer.cast(__MODULE__, :run_frame)
+  def run_next_frame do
+    GenServer.cast(__MODULE__, :run_next_frame)
   end
 
-  defp run_next_frame(%CompiledScene{frames: frames} = compiled_scene, frame_index)
-       when is_integer(frame_index) do
-    cond do
-      Enum.count(frames) <= 1 ->
-        {:noreply, {compiled_scene, 0}}
+  defp run_frame(frame_index) when is_number(frame_index) do
+    GenServer.cast(__MODULE__, {:run_frame, frame_index})
+  end
 
-      frame_index >= Enum.count(frames) ->
-        {:noreply, {compiled_scene, 0}, compiled_scene.frame_timeout_ms}
+  defp run_frame(frame_index) when is_nil(frame_index), do: nil
 
-      true ->
-        {:noreply, {compiled_scene, frame_index + 1}, compiled_scene.frame_timeout_ms}
+  @impl true
+  def handle_cast({:run, %Scene{} = scene}, state) do
+    case state do
+      {_previous_scene, _frame_number, timer} -> Timer.stop(timer)
+      nil -> nil
+    end
+
+    compiled_scene = Compiler.compile_scene(scene)
+    frame_index = 0
+    {:ok, timer} = Timer.start_link(compiled_scene.frame_timeout_ms)
+    state = {compiled_scene, frame_index, timer}
+    run_frame(frame_index)
+
+    if Enum.count(compiled_scene.frames) > 1 do
+      Timer.start(timer)
+      {:noreply, state}
+    else
+      {:noreply, state}
     end
   end
 
   @impl true
-  def handle_cast({:run, %Scene{} = scene}, _state) do
-    compiled_scene = Compiler.compile_scene(scene)
-    frame_index = 0
-    run_frame()
-    {:noreply, {compiled_scene, frame_index}}
-  end
-
-  @impl true
-  def handle_cast(:run_frame, {%CompiledScene{} = compiled_scene, frame_index}) do
+  def handle_cast(
+        {:run_frame, frame_index},
+        {%CompiledScene{} = compiled_scene, _frame_index, timer}
+      ) do
     frame = Enum.at(compiled_scene.frames, frame_index)
 
     if frame do
@@ -62,16 +71,23 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
 
       @transmitter.send_message(frame_message)
       @transmitter.commit()
-
-      run_next_frame(compiled_scene, frame_index)
-    else
-      {:noreply, {compiled_scene, frame_index}}
     end
+
+    {:noreply, {compiled_scene, frame_index, timer}}
   end
 
   @impl true
-  def handle_info(:timeout, {%CompiledScene{} = compiled_scene, frame_index}) do
-    run_frame()
-    {:noreply, {%CompiledScene{} = compiled_scene, frame_index}}
+  def handle_cast(:run_next_frame, {%CompiledScene{} = compiled_scene, frame_index, timer}) do
+    next_frame_index = next_frame_index(compiled_scene, frame_index)
+    run_frame(next_frame_index)
+    {:noreply, {%CompiledScene{} = compiled_scene, next_frame_index, timer}}
+  end
+
+  defp next_frame_index(%CompiledScene{frames: frames}, frame_index) do
+    cond do
+      Enum.count(frames) <= 1 -> nil
+      frame_index + 1 >= Enum.count(frames) -> 0
+      true -> frame_index + 1
+    end
   end
 end

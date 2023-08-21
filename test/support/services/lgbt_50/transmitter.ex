@@ -1,7 +1,7 @@
 defmodule CeilingUI.Test.Services.LGBT50.Transmitter do
   use Agent
 
-  @wait_timeout 1000
+  @wait_timeout 500
 
   def start_link(pid) when is_pid(pid) do
     Agent.start_link(fn -> pid end, name: __MODULE__)
