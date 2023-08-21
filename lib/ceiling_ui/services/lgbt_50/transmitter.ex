@@ -19,8 +19,8 @@ defmodule CeilingUI.Services.LGBT50.Transmitter do
   end
 
   @impl true
-  def handle_cast({:run, message}, _state) do
-    IO.puts("sending message: '#{message}'")
+  def handle_cast({:send_message, message}, _state) do
+    IO.puts("sending message: '#{inspect(message)}'")
     {:noreply, nil}
   end
 

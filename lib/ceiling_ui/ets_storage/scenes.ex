@@ -40,6 +40,10 @@ defmodule CeilingUI.EtsStorage.Scenes do
     :ets.delete(__MODULE__, name)
   end
 
+  def clear do
+    :ets.delete_all_objects(__MODULE__)
+  end
+
   def find(name) do
     case :ets.lookup(__MODULE__, name) do
       [scene] -> from_ets(scene)

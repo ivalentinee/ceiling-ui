@@ -1,5 +1,5 @@
 defmodule CeilingUI.ScenesTest do
-  use ExUnit.Case
+  use CeilingUIWeb.ConnCase
 
   alias CeilingUI.Contexts.Scenes
   alias CeilingUI.Test.Services.LGBT50.Transmitter, as: TestTransmitter
@@ -17,15 +17,20 @@ defmodule CeilingUI.ScenesTest do
     :ok
   end
 
-  test "Loads scenes from files without errors", _ do
+  test "Loads scenes from files without errors", %{conn: conn} do
     Scenes.load_all()
-    assert Enum.count(Scenes.all()) == 1
+
+    conn = get(conn, ~p"/api/scenes")
+    assert response = json_response(conn, 200)
+    assert Enum.count(response) == 1
   end
 
-  test "Runs a scene", _ do
+  test "Runs a scene", %{conn: conn} do
     Scenes.load_all()
 
-    Scenes.run("basic scene")
+    conn = post(conn, ~p"/api/scenes/run", %{"name" => "basic scene"})
+    assert json_response(conn, 200) == %{"result" => "success"}
+
     assert {:ok, full_message} = TestTransmitter.wait_for_commit()
 
     messages = parse_messages(full_message)
@@ -59,15 +64,17 @@ defmodule CeilingUI.ScenesTest do
     assert {:ok, _third_full_message} = TestTransmitter.wait_for_commit()
   end
 
-  test "Changes a scene", _ do
+  test "Changes a scene", %{conn: conn} do
     Scenes.load_all()
 
-    Scenes.run("basic scene")
+    conn = post(conn, ~p"/api/scenes/run", %{"name" => "basic scene"})
+    assert assert json_response(conn, 200) == %{"result" => "success"}
     assert {:ok, _first_full_message} = TestTransmitter.wait_for_commit()
     assert {:ok, _second_full_message} = TestTransmitter.wait_for_commit()
     assert {:ok, _third_full_message} = TestTransmitter.wait_for_commit()
 
-    Scenes.run("basic scene")
+    conn = post(conn, ~p"/api/scenes/run", %{"name" => "basic scene"})
+    assert json_response(conn, 200) == %{"result" => "success"}
     assert {:ok, _first_changed_full_message} = TestTransmitter.wait_for_commit()
     assert {:ok, _second_changed_full_message} = TestTransmitter.wait_for_commit()
     assert {:ok, _third_changed_full_message} = TestTransmitter.wait_for_commit()

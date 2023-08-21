@@ -14,6 +14,9 @@ defmodule CeilingUI.Contexts.Scenes do
 
     if scene do
       SceneRunner.run_scene(scene)
+      :ok
+    else
+      {:error, :not_found}
     end
   end
 
@@ -22,6 +25,7 @@ defmodule CeilingUI.Contexts.Scenes do
 
     case SceneFileStorage.load_all(scene_dir_path) do
       {:ok, scenes} ->
+        SceneEtsStorage.clear()
         Enum.each(scenes, &SceneEtsStorage.add/1)
 
       {:error, error} ->

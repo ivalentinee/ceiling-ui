@@ -14,7 +14,7 @@ defmodule CeilingUI.Models.Scene do
 
   def changeset(struct, params) do
     struct
-    |> cast(params, [:name])
+    |> cast(params, [:name, :frame_timeout_ms])
     |> cast_embed(:frames, required: true)
     |> validate_required([:name])
     |> validate_number(:frame_timeout_ms, greater_than: 0)

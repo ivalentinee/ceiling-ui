@@ -37,10 +37,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
 
   @impl true
   def handle_cast({:run, %Scene{} = scene}, state) do
-    case state do
-      {_previous_scene, _frame_number, timer} -> Timer.stop(timer)
-      nil -> nil
-    end
+    stop_timer(state)
 
     compiled_scene = Compiler.compile_scene(scene)
     frame_index = 0
@@ -88,6 +85,13 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
       Enum.count(frames) <= 1 -> nil
       frame_index + 1 >= Enum.count(frames) -> 0
       true -> frame_index + 1
+    end
+  end
+
+  defp stop_timer(state) do
+    case state do
+      {_previous_scene, _frame_number, timer} -> Timer.stop(timer)
+      nil -> nil
     end
   end
 end

@@ -11,17 +11,18 @@ defmodule CeilingUIWeb.Router do
   end
 
   pipeline :api do
+    plug :put_format, "json"
     plug :accepts, ["json"]
   end
 
   scope "/", CeilingUIWeb do
     pipe_through :browser
-
-    get "/", PageController, :home
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", CeilingUIWeb do
-  #   pipe_through :api
-  # end
+  scope "/api", CeilingUIWeb.API do
+    pipe_through :api
+    get "/scenes", SceneController, :index
+    post "/scenes/run", SceneController, :run
+    post "/scenes/reload", SceneController, :reload
+  end
 end

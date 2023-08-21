@@ -13,7 +13,11 @@ defmodule CeilingUI.Application do
     ]
 
     opts = [strategy: :one_for_one, name: CeilingUI.Supervisor]
-    Supervisor.start_link(children, opts)
+    supervisor_start_output = Supervisor.start_link(children, opts)
+
+    spawn(fn -> CeilingUI.Contexts.Scenes.load_all() end)
+
+    supervisor_start_output
   end
 
   @impl true
