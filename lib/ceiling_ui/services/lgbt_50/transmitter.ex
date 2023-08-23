@@ -1,42 +1,42 @@
 defmodule CeilingUI.Services.LGBT50.Transmitter do
   use GenServer
 
+  @commit_message ~c"C"
+  @clear_message ~c"E"
+
   def start_link(_) do
     GenServer.start_link(__MODULE__, nil, name: __MODULE__)
   end
 
   @impl true
   def init(_) do
-    {:ok, nil}
+    :file.open(lgbt_50_device_path(), [:raw, :write])
   end
 
-  def send_message(message) when is_list(message) do
-    GenServer.cast(__MODULE__, {:send_message, message})
-  end
+  def send_message(message) when is_list(message),
+    do: GenServer.cast(__MODULE__, {:send_message, message})
 
-  def commit do
-    GenServer.cast(__MODULE__, :commit)
-  end
+  def commit, do: GenServer.cast(__MODULE__, :commit)
+  def clear, do: GenServer.cast(__MODULE__, :clear)
 
-  def clear do
-    GenServer.cast(__MODULE__, :clear)
+  @impl true
+  def handle_cast({:send_message, message}, device_descriptor) when is_list(message) do
+    :file.write(device_descriptor, message)
+    {:noreply, device_descriptor}
   end
 
   @impl true
-  def handle_cast({:send_message, message}, _state) do
-    IO.puts("sending message: '#{inspect(message)}'")
-    {:noreply, nil}
+  def handle_cast(:commit, device_descriptor) do
+    :file.write(device_descriptor, @commit_message)
+    {:noreply, device_descriptor}
   end
 
   @impl true
-  def handle_cast(:commit, _state) do
-    IO.puts("commiting")
-    {:noreply, nil}
+  def handle_cast(:clear, device_descriptor) do
+    :file.write(device_descriptor, @clear_message)
+    {:noreply, device_descriptor}
   end
 
-  @impl true
-  def handle_cast(:clear, _state) do
-    IO.puts("clearing")
-    {:noreply, nil}
-  end
+  defp lgbt_50_device_path,
+    do: Application.get_env(:ceiling_ui, :lgbt_50)[:device_path]
 end

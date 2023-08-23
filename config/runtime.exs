@@ -1,15 +1,15 @@
 import Config
 
-lgbt_50_file_path =
-  if System.get_env("LGBT_50_CONF_PATH") do
-    System.get_env("LGBT_50_CONF_PATH")
-  else
-    "lgbt_50.exs"
-  end
+# lgbt_50_file_path =
+#   if System.get_env("LGBT_50_CONF_PATH") do
+#     System.get_env("LGBT_50_CONF_PATH")
+#   else
+#     "lgbt_50.exs"
+#   end
 
-if File.exists?(lgbt_50_file_path) do
-  import_config lgbt_50_file_path
-end
+# if File.exists?("config/#{lgbt_50_file_path}") do
+#   import_config lgbt_50_file_path
+# end
 
 if config_env() == :prod do
   # Since this project is supposed to be run local-only no secret key base is required
