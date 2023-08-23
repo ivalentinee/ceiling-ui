@@ -23,7 +23,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
       line_leds
       |> Enum.with_index()
       |> Enum.flat_map(fn {line, index} ->
-        LineLEDsToMessages.line_leds_to_messages(line, index)
+        LineLEDsToMessages.leds_to_messages(line, index)
       end)
 
     %CompiledFrame{
