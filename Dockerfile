@@ -26,7 +26,7 @@ COPY ./ /app
 ARG RELEASE_NAME=ceiling_ui
 ENV MIX_ENV=prod NODE_ENV=production RELEASE_NAME=${RELEASE_NAME}
 
-RUN mix assets.deploy && mix release $RELEASE_NAME
+RUN mix deps.get && mix assets.deploy && mix release $RELEASE_NAME
 RUN tar -C "./_build/prod/rel/${RELEASE_NAME}" -cf release.tar ./
 
 ## Release

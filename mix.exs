@@ -18,9 +18,21 @@ defmodule CeilingUI.MixProject do
     [
       ceiling_ui: [
         include_executables_for: [:unix],
-        applications: [runtime_tools: :permanent]
+        applications: [runtime_tools: :permanent],
+        steps: [:assemble, &copy_extra_files/1]
       ]
     ]
+  end
+
+  defp copy_extra_files(release) do
+    File.mkdir_p("#{release.path}/config")
+
+    File.cp(
+      "config/lgbt_50.default.json",
+      "#{release.path}/config/lgbt_50.json"
+    )
+
+    release
   end
 
   def application do
