@@ -19,6 +19,8 @@
   curl -H "Content-Type: application/json" http://localhost:4000/api/scenes/run -d '{"name": "basic scene"}'
   ```
 
+- `POST /api/scenes/stop` stops scene execution
+
 - `POST /api/scenes/reload` reloads all scenes from filesystem
 
 ## Build a release

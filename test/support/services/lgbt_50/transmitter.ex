@@ -19,6 +19,10 @@ defmodule CeilingUI.Test.Services.LGBT50.Transmitter do
     send(send_to(), :lgbt_50_commit)
   end
 
+  def clear do
+    # do nothing
+  end
+
   def wait_for_commit(prev_message \\ ~c"") do
     receive do
       {:lgbt_50_message, message} when is_list(message) ->

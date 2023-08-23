@@ -18,6 +18,10 @@ defmodule CeilingUI.Services.LGBT50.Transmitter do
     GenServer.cast(__MODULE__, :commit)
   end
 
+  def clear do
+    GenServer.cast(__MODULE__, :clear)
+  end
+
   @impl true
   def handle_cast({:send_message, message}, _state) do
     IO.puts("sending message: '#{inspect(message)}'")
@@ -27,6 +31,12 @@ defmodule CeilingUI.Services.LGBT50.Transmitter do
   @impl true
   def handle_cast(:commit, _state) do
     IO.puts("commiting")
+    {:noreply, nil}
+  end
+
+  @impl true
+  def handle_cast(:clear, _state) do
+    IO.puts("clearing")
     {:noreply, nil}
   end
 end

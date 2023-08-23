@@ -20,6 +20,10 @@ defmodule CeilingUI.Contexts.Scenes do
     end
   end
 
+  def stop do
+    SceneRunner.stop()
+  end
+
   def load_all do
     scene_dir_path = Application.get_env(:ceiling_ui, :scene_path)
 

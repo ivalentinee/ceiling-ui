@@ -20,21 +20,20 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Timer do
     GenServer.stop(pid)
   end
 
-  defp on_timeout(pid) when is_pid(pid) do
-    GenServer.cast(pid, :on_timeout)
+  defp on_timeout(pid, timeout) when is_pid(pid) do
+    Process.send_after(self(), :on_timeout, timeout)
   end
 
   @impl true
   def handle_cast(:start, timeout) do
-    on_timeout(self())
+    on_timeout(self(), timeout)
     {:noreply, timeout}
   end
 
   @impl true
-  def handle_cast(:on_timeout, timeout) do
-    :timer.sleep(timeout)
+  def handle_info(:on_timeout, timeout) do
     SceneRunner.run_next_frame()
-    on_timeout(self())
+    on_timeout(self(), timeout)
     {:noreply, timeout}
   end
 end

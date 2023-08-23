@@ -15,6 +15,11 @@ defmodule CeilingUIWeb.API.SceneController do
     end
   end
 
+  def stop(conn, _params) do
+    Scenes.stop()
+    render(conn, :success, [])
+  end
+
   def reload(conn, _params) do
     Scenes.load_all()
     render(conn, :success, [])

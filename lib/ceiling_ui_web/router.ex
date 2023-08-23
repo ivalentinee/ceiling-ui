@@ -23,6 +23,7 @@ defmodule CeilingUIWeb.Router do
     pipe_through :api
     get "/scenes", SceneController, :index
     post "/scenes/run", SceneController, :run
+    post "/scenes/stop", SceneController, :stop
     post "/scenes/reload", SceneController, :reload
   end
 end

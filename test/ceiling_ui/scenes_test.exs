@@ -62,6 +62,8 @@ defmodule CeilingUI.ScenesTest do
     assert Enum.slice(second_line_b_values, 60, 39) == for(_ <- 1..39, do: 20)
 
     assert {:ok, _third_full_message} = TestTransmitter.wait_for_commit()
+
+    post(conn, ~p"/api/scenes/stop")
   end
 
   test "Changes a scene", %{conn: conn} do
@@ -78,6 +80,8 @@ defmodule CeilingUI.ScenesTest do
     assert {:ok, _first_changed_full_message} = TestTransmitter.wait_for_commit()
     assert {:ok, _second_changed_full_message} = TestTransmitter.wait_for_commit()
     assert {:ok, _third_changed_full_message} = TestTransmitter.wait_for_commit()
+
+    post(conn, ~p"/api/scenes/stop")
   end
 
   defp parse_messages(full_message) when is_list(full_message) do
