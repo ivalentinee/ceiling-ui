@@ -2,6 +2,8 @@
 
 - [Exploitation docs](/exploitation/EXPLOITATION.md)
 
+Move along, nothing to see here.
+
 ## HTTP API
 - [`GET /api/scenes`](http://localhost:4000/api/scenes) returns a [JSON](https://www.json.org/) with a list of available scenes
   ```json
