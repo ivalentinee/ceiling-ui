@@ -2,6 +2,7 @@ defmodule CeilingUI.ScenesTest do
   use CeilingUIWeb.ConnCase
 
   alias CeilingUI.Contexts.Scenes
+  alias CeilingUI.Services.LGBT50.Config
   alias CeilingUI.Test.Services.LGBT50.Transmitter, as: TestTransmitter
 
   @color_count 3
@@ -36,30 +37,30 @@ defmodule CeilingUI.ScenesTest do
     messages = parse_messages(full_message)
     assert Enum.count(messages) == expected_message_count()
 
-    [color | [line_number | [offset | second_line_r_values]]] =
-      Enum.at(messages, 1 * @color_count)
+    [color | [line_number | [offset | fifth_line_r_values]]] =
+      Enum.at(messages, 4 * @color_count)
 
-    assert Enum.count(second_line_r_values) == vertical_line_led_count()
+    assert Enum.count(fifth_line_r_values) == line_led_count(4)
     assert color == ?r
-    assert line_number == 1
+    assert line_number == 4
     assert offset == 0
-    assert Enum.slice(second_line_r_values, 49, 11) == for(_ <- 1..11, do: 0)
-    assert Enum.slice(second_line_r_values, 60, 39) == for(_ <- 1..39, do: 20)
+    assert Enum.slice(fifth_line_r_values, 47, 11) == for(_ <- 1..11, do: 0)
+    assert Enum.slice(fifth_line_r_values, 58, 39) == for(_ <- 1..39, do: 20)
 
     assert {:ok, second_full_message} = TestTransmitter.wait_for_commit()
 
     messages = parse_messages(second_full_message)
     assert Enum.count(messages) == expected_message_count()
 
-    [color | [line_number | [offset | second_line_b_values]]] =
-      Enum.at(messages, 1 * @color_count + 2)
+    [color | [line_number | [offset | fifth_line_b_values]]] =
+      Enum.at(messages, 4 * @color_count + 2)
 
-    assert Enum.count(second_line_b_values) == vertical_line_led_count()
+    assert Enum.count(fifth_line_b_values) == line_led_count(4)
     assert color == ?b
-    assert line_number == 1
+    assert line_number == 4
     assert offset == 0
-    assert Enum.slice(second_line_b_values, 49, 11) == for(_ <- 1..11, do: 0)
-    assert Enum.slice(second_line_b_values, 60, 39) == for(_ <- 1..39, do: 20)
+    assert Enum.slice(fifth_line_b_values, 47, 11) == for(_ <- 1..11, do: 0)
+    assert Enum.slice(fifth_line_b_values, 58, 39) == for(_ <- 1..39, do: 20)
 
     assert {:ok, _third_full_message} = TestTransmitter.wait_for_commit()
 
@@ -99,18 +100,14 @@ defmodule CeilingUI.ScenesTest do
   end
 
   defp expected_message_count do
-    expected_vertical_message_count = vertical_line_count() * @color_count
-    expected_horizontal_message_count = horizontal_line_count() * @color_count
-
-    expected_vertical_message_count + expected_horizontal_message_count
+    Enum.count(Config.get().layout.lines) * @color_count
   end
 
-  defp vertical_line_count,
-    do: Application.get_env(:ceiling_ui, :lgbt_50)[:vertical_line_count]
+  defp line_led_count(line_index) do
+    line = Enum.at(Config.get().layout.lines, line_index)
 
-  defp horizontal_line_count,
-    do: Application.get_env(:ceiling_ui, :lgbt_50)[:vertical_line_count]
-
-  defp vertical_line_led_count,
-    do: Application.get_env(:ceiling_ui, :lgbt_50)[:vertical_line_led_count]
+    line.segments
+    |> Enum.map(&(&1.length))
+    |> Enum.reduce(&+/2)
+  end
 end

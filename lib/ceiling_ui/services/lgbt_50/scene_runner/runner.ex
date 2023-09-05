@@ -2,6 +2,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Runner do
   alias CeilingUI.Models.CompiledScene
   alias CeilingUI.Models.CompiledScene.CompiledFrame
   alias CeilingUI.Models.Scene
+  alias CeilingUI.Services.LGBT50.Config
   alias CeilingUI.Services.LGBT50.SceneRunner
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler
   alias CeilingUI.Services.LGBT50.SceneRunner.Timer
@@ -10,19 +11,21 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Runner do
   @transmitter Application.compile_env(:ceiling_ui, :lgbt_50_transmitter, Transmitter)
 
   def initialize(%Scene{} = scene) do
-    compiled_scene = Compiler.compile_scene(scene)
-    frame_index = 0
-    {:ok, timer} = Timer.start_link(compiled_scene.frame_timeout_ms)
+    if Config.get() do
+      compiled_scene = Compiler.compile_scene(scene)
+      frame_index = 0
+      {:ok, timer} = Timer.start_link(compiled_scene.frame_timeout_ms)
 
-    state = {compiled_scene, frame_index, timer}
+      state = {compiled_scene, frame_index, timer}
 
-    SceneRunner.run_frame(frame_index)
+      SceneRunner.run_frame(frame_index)
 
-    if Enum.count(compiled_scene.frames) > 1 do
-      Timer.start(timer)
+      if Enum.count(compiled_scene.frames) > 1 do
+        Timer.start(timer)
+      end
+
+      state
     end
-
-    state
   end
 
   def stop(nil), do: nil

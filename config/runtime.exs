@@ -1,21 +1,9 @@
 import Config
 
-if config_env() in [:dev, :prod] do
-  config :ceiling_ui,
-         :lgbt_50,
-         Jason.decode!(File.read!("config/lgbt_50.default.json"), keys: :atoms)
-
-  lgbt_50_config_path =
-    if System.get_env("LGBT_50_CONF_PATH") do
-      System.get_env("LGBT_50_CONF_PATH")
-    else
-      "config/lgbt_50.json"
-    end
-
-  if File.exists?(lgbt_50_config_path) do
-    config :ceiling_ui, :lgbt_50, Jason.decode!(File.read!(lgbt_50_config_path), keys: :atoms)
-  end
-end
+config :ceiling_ui,
+       :lgbt_50_config_path,
+       Application.get_env(:ceiling_ui, :lgbt_50_config_path) ||
+         System.get_env("LGBT_50_CONF_PATH") || "config/lgbt_50.json"
 
 if config_env() == :prod do
   # Since this project is supposed to be run local-only no secret key base is required

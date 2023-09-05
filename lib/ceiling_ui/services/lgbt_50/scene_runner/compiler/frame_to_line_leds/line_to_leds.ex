@@ -1,31 +1,33 @@
 defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs.LineToLEDs do
+  alias CeilingUI.Models.Config.Layout.Line, as: LayoutLine
+  alias CeilingUI.Models.Config.Layout.Line.Segment, as: LayoutLineSegment
   alias CeilingUI.Models.Scene.Frame.Line
   alias CeilingUI.Models.Scene.Frame.Line.Segment
-  alias CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs.SegmentLEDCount
 
-  def line_to_leds(%Line{segments: segments}, intersecting_line_count, line_led_count) do
-    segment_count = intersecting_line_count - 1
-
+  def line_to_leds(%LayoutLine{segments: segments}, frame_line) do
     segments
-    |> pad_segments_to_count(segment_count)
-    |> Enum.zip(SegmentLEDCount.led_count_per_segment(segment_count, line_led_count))
-    |> Enum.map(&segment_color_to_leds/1)
-    |> List.flatten()
+    |> Enum.with_index()
+    |> Enum.map(&with_frame_line_segment(&1, frame_line))
+    |> Enum.flat_map(&segment_color_to_leds/1)
   end
 
-  defp segment_color_to_leds({%Segment{r: r, g: g, b: b}, segment_led_count}) do
-    for _ <- 1..segment_led_count, do: {r, g, b}
+  defp segment_color_to_leds({%LayoutLineSegment{length: length}, frame_line_segment})
+       when is_nil(frame_line_segment) do
+    for _ <- 1..length, do: {0, 0, 0}
   end
 
-  defp pad_segments_to_count(segments, segment_count)
-       when is_list(segments) and is_integer(segment_count) do
-    if Enum.count(segments) >= segment_count do
-      Enum.take(segments, segment_count)
-    else
-      unlit_segments =
-        for _ <- 0..(segment_count - Enum.count(segments)), do: %Segment{r: 0, g: 0, b: 0}
+  defp segment_color_to_leds({%LayoutLineSegment{length: length}, %Segment{r: r, g: g, b: b}}) do
+    for _ <- 1..length, do: {r, g, b}
+  end
 
-      segments ++ unlit_segments
-    end
+  defp with_frame_line_segment({%LayoutLineSegment{} = layout_line_segment, _index}, frame_line)
+       when is_nil(frame_line) do
+    {layout_line_segment, nil}
+  end
+
+  defp with_frame_line_segment({%LayoutLineSegment{} = layout_line_segment, index}, %Line{
+         segments: segments
+       }) do
+    {layout_line_segment, Enum.at(segments, index)}
   end
 end

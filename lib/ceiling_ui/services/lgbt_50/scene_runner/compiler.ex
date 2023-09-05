@@ -3,6 +3,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
   alias CeilingUI.Models.CompiledScene.CompiledFrame
   alias CeilingUI.Models.Scene
   alias CeilingUI.Models.Scene.Frame
+  alias CeilingUI.Services.LGBT50.Config
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler.LineLEDsToMessages
 
@@ -39,13 +40,10 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
         min_frame_timeout()
       end
     else
-      default_frame_timeout()
+      min_frame_timeout()
     end
   end
 
-  defp default_frame_timeout,
-    do: Application.get_env(:ceiling_ui, :lgbt_50)[:default_frame_timeout]
-
   defp min_frame_timeout,
-    do: Application.get_env(:ceiling_ui, :lgbt_50)[:min_frame_timeout]
+    do: Config.get().min_frame_timeout
 end

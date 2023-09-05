@@ -4,6 +4,8 @@ defmodule CeilingUI.FileStorage.Scenes do
   alias CeilingUI.Models.Scene
   alias Ecto.Changeset
 
+  import CeilingUI.Utils.DisplayChangesetErrors
+
   def load_all(dir_path) do
     case list_files(dir_path) do
       {:ok, paths} -> load_scenes_from_paths(paths)
@@ -55,15 +57,5 @@ defmodule CeilingUI.FileStorage.Scenes do
       false -> {:error, "Directory #{dir_path} does not exist"}
       error -> error
     end
-  end
-
-  defp display_errors(%Changeset{} = changeset) do
-    changeset
-    |> Changeset.traverse_errors(fn {msg, opts} ->
-      Regex.replace(~r"%{(\w+)}", msg, fn _, key ->
-        opts |> Keyword.get(String.to_existing_atom(key), key) |> to_string()
-      end)
-    end)
-    |> Jason.encode!()
   end
 end

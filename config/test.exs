@@ -15,12 +15,6 @@ config :logger, level: :warning
 # Initialize plugs at runtime for faster test compilation
 config :phoenix, :plug_init_mode, :runtime
 
-config :ceiling_ui, :lgbt_50,
-  default_frame_timeout: 15,
-  vertical_line_count: 3,
-  horizontal_line_count: 3,
-  vertical_line_led_count: 120,
-  horizontal_line_led_count: 120,
-  device_path: "/dev/null"
+config :ceiling_ui, :lgbt_50_config_path, "test/support/data/lgbt_50_config.json"
 
 config :ceiling_ui, :lgbt_50_transmitter, CeilingUI.Test.Services.LGBT50.Transmitter

@@ -1,6 +1,9 @@
 defmodule CeilingUI.Application do
   use Application
 
+  alias CeilingUI.Contexts.Scenes
+  alias CeilingUI.Services.LGBT50.Config
+
   @impl true
   def start(_type, _args) do
     children = [
@@ -15,7 +18,8 @@ defmodule CeilingUI.Application do
     opts = [strategy: :one_for_one, name: CeilingUI.Supervisor]
     supervisor_start_output = Supervisor.start_link(children, opts)
 
-    spawn(fn -> CeilingUI.Contexts.Scenes.load_all() end)
+    spawn(fn -> Scenes.load_all() end)
+    spawn(fn -> Config.load(Application.get_env(:ceiling_ui, :lgbt_50_config_path)) end)
 
     supervisor_start_output
   end

@@ -1,9 +1,163 @@
 {
   "min_frame_timeout": 100,
-  "default_frame_timeout": 1000,
-  "vertical_line_count": 7,
-  "horizontal_line_count": 7,
-  "vertical_line_led_count": 240,
-  "horizontal_line_led_count": 240,
-  "device_path": "/dev/null"
+  "device_path": "/dev/null",
+  "layout": {
+    "lines": [
+      {
+        "orientation": "vertical",
+        "segments": [
+          {"x": 0, "y": 1,   "length": 38},
+          {"x": 0, "y": 41,  "length": 38},
+          {"x": 0, "y": 81,  "length": 38},
+          {"x": 0, "y": 121, "length": 38},
+          {"x": 0, "y": 161, "length": 38},
+          {"x": 0, "y": 201, "length": 38}
+        ]
+      },
+      {
+        "orientation": "vertical",
+        "segments": [
+          {"x": 40, "y": 1,   "length": 38},
+          {"x": 40, "y": 41,  "length": 38},
+          {"x": 40, "y": 81,  "length": 38},
+          {"x": 40, "y": 121, "length": 38},
+          {"x": 40, "y": 161, "length": 38},
+          {"x": 40, "y": 201, "length": 38}
+        ]
+      },
+      {
+        "orientation": "vertical",
+        "segments": [
+          {"x": 80, "y": 1,   "length": 38},
+          {"x": 80, "y": 41,  "length": 38},
+          {"x": 80, "y": 81,  "length": 38},
+          {"x": 80, "y": 121, "length": 38},
+          {"x": 80, "y": 161, "length": 38},
+          {"x": 80, "y": 201, "length": 38}
+        ]
+      },
+      {
+        "orientation": "vertical",
+        "segments": [
+          {"x": 120, "y": 1,   "length": 38},
+          {"x": 120, "y": 41,  "length": 38},
+          {"x": 120, "y": 81,  "length": 38},
+          {"x": 120, "y": 121, "length": 38},
+          {"x": 120, "y": 161, "length": 38},
+          {"x": 120, "y": 201, "length": 38}
+        ]
+      },
+      {
+        "orientation": "vertical",
+        "segments": [
+          {"x": 160, "y": 1,   "length": 38},
+          {"x": 160, "y": 41,  "length": 38},
+          {"x": 160, "y": 81,  "length": 38},
+          {"x": 160, "y": 121, "length": 38},
+          {"x": 160, "y": 161, "length": 38},
+          {"x": 160, "y": 201, "length": 38}
+        ]
+      },
+      {
+        "orientation": "vertical",
+        "segments": [
+          {"x": 200, "y": 1,   "length": 38},
+          {"x": 200, "y": 41,  "length": 38},
+          {"x": 200, "y": 81,  "length": 38},
+          {"x": 200, "y": 121, "length": 38},
+          {"x": 200, "y": 161, "length": 38},
+          {"x": 200, "y": 201, "length": 38}
+        ]
+      },
+      {
+        "orientation": "vertical",
+        "segments": [
+          {"x": 239, "y": 1,   "length": 38},
+          {"x": 239, "y": 41,  "length": 38},
+          {"x": 239, "y": 81,  "length": 38},
+          {"x": 239, "y": 121, "length": 38},
+          {"x": 239, "y": 161, "length": 38},
+          {"x": 239, "y": 201, "length": 38}
+        ]
+      },
+
+      {
+        "orientation": "horizontal",
+        "segments": [
+          {"x": 0,   "y": 0, "length": 40},
+          {"x": 40,  "y": 0, "length": 40},
+          {"x": 80,  "y": 0, "length": 40},
+          {"x": 120, "y": 0, "length": 40},
+          {"x": 160, "y": 0, "length": 40},
+          {"x": 200, "y": 0, "length": 40}
+        ]
+      },
+      {
+        "orientation": "horizontal",
+        "segments": [
+          {"x": 0,   "y": 40, "length": 40},
+          {"x": 40,  "y": 40, "length": 40},
+          {"x": 80,  "y": 40, "length": 40},
+          {"x": 120, "y": 40, "length": 40},
+          {"x": 160, "y": 40, "length": 40},
+          {"x": 200, "y": 40, "length": 40}
+        ]
+      },
+      {
+        "orientation": "horizontal",
+        "segments": [
+          {"x": 0,   "y": 80, "length": 40},
+          {"x": 40,  "y": 80, "length": 40},
+          {"x": 80,  "y": 80, "length": 40},
+          {"x": 120, "y": 80, "length": 40},
+          {"x": 160, "y": 80, "length": 40},
+          {"x": 200, "y": 80, "length": 40}
+        ]
+      },
+      {
+        "orientation": "horizontal",
+        "segments": [
+          {"x": 0,   "y": 120, "length": 40},
+          {"x": 40,  "y": 120, "length": 40},
+          {"x": 80,  "y": 120, "length": 40},
+          {"x": 120, "y": 120, "length": 40},
+          {"x": 160, "y": 120, "length": 40},
+          {"x": 200, "y": 120, "length": 40}
+        ]
+      },
+      {
+        "orientation": "horizontal",
+        "segments": [
+          {"x": 0,   "y": 160, "length": 40},
+          {"x": 40,  "y": 160, "length": 40},
+          {"x": 80,  "y": 160, "length": 40},
+          {"x": 120, "y": 160, "length": 40},
+          {"x": 160, "y": 160, "length": 40},
+          {"x": 200, "y": 160, "length": 40}
+        ]
+      },
+      {
+        "orientation": "horizontal",
+        "segments": [
+          {"x": 0,   "y": 200, "length": 40},
+          {"x": 40,  "y": 200, "length": 40},
+          {"x": 80,  "y": 200, "length": 40},
+          {"x": 120, "y": 200, "length": 40},
+          {"x": 160, "y": 200, "length": 40},
+          {"x": 200, "y": 200, "length": 40}
+        ]
+      },
+      {
+        "orientation": "horizontal",
+        "segments": [
+          {"x": 0,   "y": 239, "length": 40},
+          {"x": 40,  "y": 239, "length": 40},
+          {"x": 80,  "y": 239, "length": 40},
+          {"x": 120, "y": 239, "length": 40},
+          {"x": 160, "y": 239, "length": 40},
+          {"x": 200, "y": 239, "length": 40}
+        ]
+      },
+    ]
+  }
 }
