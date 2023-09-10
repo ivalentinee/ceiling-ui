@@ -107,7 +107,7 @@ defmodule CeilingUI.ScenesTest do
     line = Enum.at(Config.get().layout.lines, line_index)
 
     line.segments
-    |> Enum.map(&(&1.length))
+    |> Enum.map(& &1.length)
     |> Enum.reduce(&+/2)
   end
 end

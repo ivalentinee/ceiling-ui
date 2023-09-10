@@ -4,45 +4,39 @@
   "layout": {
     "lines": [
       {
-        "orientation": "horizontal",
         "segments": [
-          {"x": 0, "y": 0, "length": 60},
-          {"x": 60, "y": 0, "length": 60}
+          {"orientation": "horizontal", "x": 0, "y": 0, "length": 60},
+          {"orientation": "horizontal", "x": 60, "y": 0, "length": 60}
         ]
       },
       {
-        "orientation": "horizontal",
         "segments": [
-          {"x": 0, "y": 60, "length": 60},
-          {"x": 60, "y": 60, "length": 60}
+          {"orientation": "horizontal", "x": 0, "y": 60, "length": 60},
+          {"orientation": "horizontal", "x": 60, "y": 60, "length": 60}
         ]
       },
       {
-        "orientation": "horizontal",
         "segments": [
-          {"x": 0, "y": 119, "length": 60},
-          {"x": 60, "y": 119, "length": 60}
+          {"orientation": "horizontal", "x": 0, "y": 119, "length": 60},
+          {"orientation": "horizontal", "x": 60, "y": 119, "length": 60}
         ]
       },
       {
-        "orientation": "vertical",
         "segments": [
-          {"x": 0, "y": 1, "length": 58},
-          {"x": 0, "y": 61, "length": 58}
+          {"orientation": "vertical", "x": 0, "y": 1, "length": 58},
+          {"orientation": "vertical", "x": 0, "y": 61, "length": 58}
         ]
       },
       {
-        "orientation": "vertical",
         "segments": [
-          {"x": 60, "y": 1, "length": 58},
-          {"x": 60, "y": 61, "length": 58}
+          {"orientation": "vertical", "x": 60, "y": 1, "length": 58},
+          {"orientation": "vertical", "x": 60, "y": 61, "length": 58}
         ]
       },
       {
-        "orientation": "vertical",
         "segments": [
-          {"x": 119, "y": 1, "length": 58},
-          {"x": 119, "y": 61, "length": 58}
+          {"orientation": "vertical", "x": 119, "y": 1, "length": 58},
+          {"orientation": "vertical", "x": 119, "y": 61, "length": 58}
         ]
       }
     ]
