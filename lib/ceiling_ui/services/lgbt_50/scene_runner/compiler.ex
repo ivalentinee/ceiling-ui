@@ -28,7 +28,8 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
       end)
 
     %CompiledFrame{
-      lgbt_50_messages: line_messages
+      lgbt_50_messages: line_messages,
+      lines: line_leds
     }
   end
 

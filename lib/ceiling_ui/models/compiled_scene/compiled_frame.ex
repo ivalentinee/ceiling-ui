@@ -5,5 +5,6 @@ defmodule CeilingUI.Models.CompiledScene.CompiledFrame do
 
   embedded_schema do
     embeds_many(:lgbt_50_messages, CeilingUI.Models.CompiledScene.Frame.LGBT50Message)
+    embeds_many(:lines, CeilingUI.Models.CompiledScene.Frame.Line)
   end
 end

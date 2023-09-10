@@ -12,6 +12,7 @@ defmodule CeilingUI.Application do
       CeilingUI.EtsStorage.Scenes,
       CeilingUI.Services.LGBT50.SceneRunner,
       CeilingUI.Services.LGBT50.Transmitter,
+      CeilingUI.Services.LGBT50.Player,
       CeilingUIWeb.Endpoint
     ]
 

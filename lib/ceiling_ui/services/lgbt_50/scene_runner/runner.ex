@@ -3,6 +3,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Runner do
   alias CeilingUI.Models.CompiledScene.CompiledFrame
   alias CeilingUI.Models.Scene
   alias CeilingUI.Services.LGBT50.Config
+  alias CeilingUI.Services.LGBT50.Player
   alias CeilingUI.Services.LGBT50.SceneRunner
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler
   alias CeilingUI.Services.LGBT50.SceneRunner.Timer
@@ -33,6 +34,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Runner do
   def stop({_compiled_scene, _frame_index, timer}) do
     Timer.stop(timer)
     @transmitter.clear()
+    Player.clear()
   end
 
   def run_frame(%CompiledScene{} = compiled_scene, frame_index) do
@@ -42,6 +44,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Runner do
       frame_message = build_frame_message(frame)
       @transmitter.send_message(frame_message)
       @transmitter.commit()
+      Player.put_frame(frame)
     end
   end
 
