@@ -20,7 +20,10 @@ defmodule CeilingUI.Services.LGBT50.Config do
          changeset <- Config.changeset(%Config{}, config_json),
          {:ok, config = %Config{}} <- Changeset.apply_action(changeset, :insert) do
       set(config)
-      Logger.info("Config file '#{filename}' successfully loaded")
+
+      Logger.info(
+        "Config file '#{filename}' of #{config.width}✕#{config.height} successfully loaded"
+      )
     else
       {:error, error = %Changeset{}} ->
         Logger.warning("Config file '#{filename}' loading error: '#{display_errors(error)}'")

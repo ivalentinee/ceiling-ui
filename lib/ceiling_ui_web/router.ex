@@ -14,6 +14,8 @@ defmodule CeilingUIWeb.Router do
   scope "/", CeilingUIWeb do
     pipe_through :browser
     live "/", CeilingLive
+    live "/editor", EditorLive
+    live "/preview", PreviewLive
   end
 
   scope "/api", CeilingUIWeb.API do
