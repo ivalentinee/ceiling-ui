@@ -3,11 +3,15 @@ defmodule CeilingUI.Models.Config do
 
   import Ecto.Changeset
 
+  alias CeilingUI.Models.Config.GetDimensions
+
   @primary_key false
 
   embedded_schema do
     field(:min_frame_timeout, :integer)
     field(:device_path, :string)
+    field(:width, :integer)
+    field(:height, :integer)
 
     embeds_one(:layout, CeilingUI.Models.Config.Layout)
   end
@@ -18,5 +22,14 @@ defmodule CeilingUI.Models.Config do
     |> cast_embed(:layout, required: true)
     |> validate_required([:min_frame_timeout, :device_path])
     |> validate_number(:min_frame_timeout, greater_than: 0)
+    |> put_width_and_height()
+    |> validate_required([:width, :height])
+  end
+
+  defp put_width_and_height(%Ecto.Changeset{} = changeset) do
+    case GetDimensions.get_dimensions(changeset) do
+      {width, height} -> changeset |> put_change(:width, width) |> put_change(:height, height)
+      _ -> changeset
+    end
   end
 end
