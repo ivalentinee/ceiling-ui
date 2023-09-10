@@ -3,11 +3,7 @@ defmodule CeilingUIWeb.Router do
 
   pipeline :browser do
     plug :accepts, ["html"]
-    plug :fetch_session
-    plug :fetch_live_flash
     plug :put_root_layout, html: {CeilingUIWeb.Layouts, :root}
-    plug :protect_from_forgery
-    plug :put_secure_browser_headers
   end
 
   pipeline :api do
@@ -17,6 +13,7 @@ defmodule CeilingUIWeb.Router do
 
   scope "/", CeilingUIWeb do
     pipe_through :browser
+    live "/", CeilingLive
   end
 
   scope "/api", CeilingUIWeb.API do
