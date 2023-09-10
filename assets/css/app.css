@@ -1,9 +1,23 @@
-line.grid {
-  stroke-linecap: round;
-  stroke: black;
-  opacity: 0.5;
+.preview {
+  background: rgb(30 30 30);
+  margin: 0;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  align-items: center;
+  justify-content: space-around;
 }
 
-line.grid:hover {
-  opacity: 1;
+.grid-container {
+  background: black;
+  padding: 5px;
+  margin: 10px;
+  border: 0px solid black;
+  border-radius: 10px;
+  box-shadow: 0 0 10px 10px #000;
+}
+
+svg.grid {
+  margin: 0;
+  padding: 0;
 }
