@@ -34,7 +34,7 @@ docker-compose run --rm web bash -c "MIX_ENV=prod NODE_ENV=production mix assets
 Using just docker:
 ```shell
 docker build -t ceiling_ui_release .
-docker run --rm -v $(pwd):/build ceiling_ui_builder bash -c "cp /app/release.tar /build/release.tar"
+docker run --rm -v $(pwd):/build ceiling_ui_release bash -c "cp /app/release.tar /build/release.tar"
 ```
 
 ## Run a release
