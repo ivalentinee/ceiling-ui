@@ -5,18 +5,17 @@ defmodule CeilingUIWeb.CeilingLive do
     ~H"""
     <div>
       <button phx-click="go_to_editor">Editor</button>
-      <button phx-click="go_to_preview">Preview</button>
+      <button phx-click="go_to_run">Run</button>
     </div>
     """
   end
 
   def handle_event("go_to_editor", _value, socket) do
-    IO.puts("hehe!!!")
     {:noreply, push_navigate(socket, to: "/editor")}
   end
 
-  def handle_event("go_to_preview", _value, socket) do
-    {:noreply, push_navigate(socket, to: "/preview")}
+  def handle_event("go_to_run", _value, socket) do
+    {:noreply, push_navigate(socket, to: "/run")}
   end
 
   def mount(_params, _session, socket) do

@@ -1,8 +1,8 @@
 defmodule CeilingUI.Services.LGBT50.Player do
   use GenServer
 
+  alias CeilingUI.Contexts.LGBT50
   alias CeilingUI.Models.CompiledScene.CompiledFrame
-  alias Phoenix.PubSub
 
   def start_link(_) do
     GenServer.start_link(__MODULE__, nil, name: __MODULE__)
@@ -20,17 +20,13 @@ defmodule CeilingUI.Services.LGBT50.Player do
 
   @impl true
   def handle_cast({:put_frame, frame}, _previous_frame) do
-    PubSub.broadcast(CeilingUI.PubSub, "lgbt_50", %{lgbt_50: %{frame: frame}})
+    LGBT50.broadcast(%{lgbt_50: %{frame: frame}})
     {:noreply, frame}
   end
 
   @impl true
   def handle_cast(:clear, _frame) do
-    PubSub.broadcast(CeilingUI.PubSub, "lgbt_50", %{lgbt_50: %{frame: empty_frame()}})
+    LGBT50.broadcast(%{lgbt_50: %{frame: LGBT50.empty_frame()}})
     {:noreply, nil}
-  end
-
-  defp empty_frame do
-    %CompiledFrame{lgbt_50_messages: [], lines: []}
   end
 end

@@ -1,0 +1,25 @@
+<div class="min-h-screen grid grid-cols-2">
+  <div class="p-3">
+    <button phx-click="reload" class="btn btn-blue">Reload scenes</button>
+    <button phx-click="stop" class="btn btn-red ml-3">Stop</button>
+    <div class="flex items-start mt-3">
+      <%= for scene <- @scenes do %>
+        <div class="mr-3">
+          <%= if scene.name == @current_scene_name do %>
+            <button phx-click="run" phx-value-name={scene.name} class="btn btn-blue"><%= scene.name %></button>
+          <% else %>
+            <button phx-click="run" phx-value-name={scene.name} class="btn btn-gray"><%= scene.name %></button>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <div class="flex flex-col justify-center items-center bg-gray-700">
+    <LEDsComponent.render
+      line_width={@line_width}
+      grid_multiplier={@grid_multiplier}
+      config={@config}
+      frame={@frame}
+    />
+  </div>
+</div>

@@ -38,6 +38,17 @@ config :logger, :console,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+config :tailwind,
+  version: "3.3.3",
+  default: [
+    args: ~w(
+    --config=tailwind.config.js
+    --input=css/app.css
+    --output=../priv/static/assets/app.css
+  ),
+    cd: Path.expand("../assets", __DIR__)
+  ]
+
 config :ceiling_ui, :scene_path, "scenes"
 
 # Import environment specific config. This must remain at the bottom

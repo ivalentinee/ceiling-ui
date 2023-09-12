@@ -15,7 +15,8 @@ config :ceiling_ui, CeilingUIWeb.Endpoint,
   debug_errors: true,
   secret_key_base: "JG7QYbOZASDHCI9SCF8qOrJ4fjWAQFHZxDVksj12p00V29YsjCN1uMRMyr+XVt9/",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:default, ~w(--sourcemap=inline --watch)]}
+    esbuild: {Esbuild, :install_and_run, [:default, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:default, ~w(--watch)]}
   ]
 
 # Watch static and templates for browser reloading.

@@ -23,6 +23,8 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
 
   def run_frame(frame_index) when is_nil(frame_index), do: nil
 
+  def current_scene_name, do: GenServer.call(__MODULE__, :current_scene_name)
+
   @impl true
   def handle_cast({:run, %Scene{} = scene}, state) do
     Runner.stop(state)
@@ -50,4 +52,12 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
     next_frame_index = Runner.run_next_frame(compiled_scene, frame_index)
     {:noreply, {compiled_scene, next_frame_index, timer}}
   end
+
+  @impl true
+  def handle_call(:current_scene_name, _from, {%CompiledScene{} = compiled_scene, _, _} = state) do
+    {:reply, compiled_scene.name, state}
+  end
+
+  @impl true
+  def handle_call(:current_scene_name, _from, state), do: {:reply, nil, state}
 end

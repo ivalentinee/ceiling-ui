@@ -1,8 +1,8 @@
 defmodule CeilingUI.ScenesTest do
   use CeilingUIWeb.ConnCase
 
+  alias CeilingUI.Contexts.LGBT50
   alias CeilingUI.Contexts.Scenes
-  alias CeilingUI.Services.LGBT50.Config
   alias CeilingUI.Test.Services.LGBT50.Transmitter, as: TestTransmitter
 
   @color_count 3
@@ -101,11 +101,11 @@ defmodule CeilingUI.ScenesTest do
   end
 
   defp expected_message_count do
-    Enum.count(Config.get().layout.lines) * @color_count
+    Enum.count(LGBT50.config().layout.lines) * @color_count
   end
 
   defp line_led_count(line_index) do
-    line = Enum.at(Config.get().layout.lines, line_index)
+    line = Enum.at(LGBT50.config().layout.lines, line_index)
 
     line.segments
     |> Enum.map(& &1.length)

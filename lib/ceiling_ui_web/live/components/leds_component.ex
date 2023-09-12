@@ -9,7 +9,10 @@ defmodule CeilingUIWeb.Components.LEDsComponent do
   def render(assigns) do
     ~H"""
     <% offset = @line_width / 2 %>
-    <div class="grid-container" style={"width: #{@config.width * @grid_multiplier + offset * 2}px; height: #{@config.height * @grid_multiplier + offset * 2}px;"}>
+    <div
+      class="grid-container"
+      style={"width: #{@config.width * @grid_multiplier + offset * 2}px; height: #{@config.height * @grid_multiplier + offset * 2}px;"}
+    >
       <svg
         width={@config.width * @grid_multiplier + offset}
         height={@config.height * @grid_multiplier + offset}
