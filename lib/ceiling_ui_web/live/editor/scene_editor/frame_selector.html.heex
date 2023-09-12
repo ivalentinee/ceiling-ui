@@ -1,0 +1,35 @@
+<div class="flex items-center justify-between border-b border-zinc-100 py-3 text-sm">
+  <div>
+    <%= for {_frame, index} <- Enum.with_index(get_frames(assigns)) do %>
+      <%= if index == @current_frame_index do %>
+        <button
+          type="button"
+          phx-click="remove_frame"
+          phx-value-index={index}
+          phx-target={@myself}
+          class="btn-small btn-blue btn-hover-remove mb-2 w-10"
+        >
+          <span><%= index %></span>
+        </button>
+      <% else %>
+        <button
+          type="button"
+          phx-click="set_frame"
+          phx-value-index={index}
+          phx-target={@myself}
+          class="btn-small btn-gray mb-2 w-10"
+        >
+          <%= index %>
+        </button>
+      <% end %>
+    <% end %>
+    <button
+      type="button"
+      phx-click="add_frame"
+      phx-target={@myself}
+      class="btn-small btn-gray cursor-pointer w-10"
+    >
+      +
+    </button>
+  </div>
+</div>

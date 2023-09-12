@@ -15,6 +15,8 @@ defmodule CeilingUIWeb.Router do
     pipe_through :browser
     live "/", CeilingLive
     live "/editor", EditorLive
+    live "/editor/new", Editor.NewLive
+    live "/editor/edit/:scene_name", Editor.EditLive
     live "/run", RunLive
   end
 

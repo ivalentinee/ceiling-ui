@@ -3,6 +3,8 @@ defmodule CeilingUI.Models.Scene.Frame.Line do
 
   import Ecto.Changeset
 
+  @derive {Jason.Encoder, only: [:segments]}
+
   embedded_schema do
     embeds_many(:segments, CeilingUI.Models.Scene.Frame.Line.Segment)
   end

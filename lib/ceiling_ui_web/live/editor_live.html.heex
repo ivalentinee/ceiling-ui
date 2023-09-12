@@ -1,0 +1,20 @@
+<div class="p-3">
+  <div class="flex">
+    <a phx-click="back" phx-value-href="/" class="cursor-pointer text-4xl text-slate-400 mb-3">
+      ←
+    </a>
+    <h1 class="text-4xl mb-3 ml-3">Edit scenes</h1>
+  </div>
+  <div>
+    <button class="btn btn-blue" phx-click="new">New scene</button>
+  </div>
+  <div class="editor scene-list flex items-start mt-3">
+    <%= for scene <- @scenes do %>
+      <div class="mr-3">
+        <button class="btn btn-gray" phx-click="edit" phx-value-name={scene.name}>
+          <%= scene.name %>
+        </button>
+      </div>
+    <% end %>
+  </div>
+</div>

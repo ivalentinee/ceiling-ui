@@ -17,7 +17,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
     }
   end
 
-  defp compile_frame(%Frame{} = frame) do
+  def compile_frame(%Frame{} = frame) do
     line_leds = FrameToLineLEDs.frame_to_line_leds(frame)
 
     line_messages =

@@ -16,8 +16,30 @@ svg.grid {
   padding: 0;
 }
 
+line.grid-selector-line-background {
+  stroke: white;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+line.grid-selector-line {
+  stroke: gray;
+  stroke-width: 20;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+line.grid-selector-line:hover {
+  opacity: 0.4;
+}
+
 .btn {
   @apply font-bold py-2 px-4 rounded;
+}
+
+.btn-small {
+  @apply font-bold py-1 px-2 rounded;
 }
 
 .btn-gray {
@@ -42,4 +64,16 @@ svg.grid {
 
 .btn-red:hover {
   @apply bg-red-700;
+}
+
+.btn-hover-remove:hover {
+  @apply bg-red-700;
+}
+
+.btn-hover-remove:hover span {
+  display: none
+}
+
+.btn-hover-remove:hover:before {
+  content: "✕";
 }

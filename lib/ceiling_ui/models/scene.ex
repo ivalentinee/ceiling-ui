@@ -4,6 +4,7 @@ defmodule CeilingUI.Models.Scene do
   import Ecto.Changeset
 
   @primary_key false
+  @derive {Jason.Encoder, only: [:name, :frame_timeout_ms, :frames]}
 
   embedded_schema do
     field(:name, :string)

@@ -3,9 +3,10 @@ defmodule CeilingUIWeb.CeilingLive do
 
   def render(assigns) do
     ~H"""
-    <div>
-      <button phx-click="go_to_editor">Editor</button>
-      <button phx-click="go_to_run">Run</button>
+    <div class="p-3">
+      <h1 class="text-4xl mb-3">Ceiling UI</h1>
+      <button class="btn btn-blue" phx-click="go_to_editor">Edit</button>
+      <button class="btn btn-blue" phx-click="go_to_run">Run</button>
     </div>
     """
   end

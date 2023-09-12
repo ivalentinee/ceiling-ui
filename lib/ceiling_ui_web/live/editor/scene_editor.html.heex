@@ -1,0 +1,34 @@
+<div>
+  <.form for={@form} phx-change="validate" phx-submit="save" phx-target={@myself}>
+    <div class="min-h-screen grid grid-cols-2">
+      <div class="p-3">
+        <div class="flex justify-between">
+          <div class="flex align-center">
+            <a
+              phx-click="back"
+              phx-value-href="/editor"
+              class="cursor-pointer text-4xl text-slate-400 mb-3"
+            >
+              ←
+            </a>
+            <h1 class="text-4xl mb-3 ml-3">Scene editor</h1>
+          </div>
+
+          <button class="btn btn-blue place-self-end">Save</button>
+        </div>
+
+        <.plain_fields form={@form} />
+
+        <.frames {assigns} myself={@myself} />
+      </div>
+      <div class="flex flex-col justify-center items-center bg-gray-700">
+        <CeilingUIWeb.Components.LEDsComponent.index
+          frame={compiled_frame(assigns)}
+          select_segment="select_segment"
+          select_segment_target={@myself}
+          {@led_component_assigns}
+        />
+      </div>
+    </div>
+  </.form>
+</div>

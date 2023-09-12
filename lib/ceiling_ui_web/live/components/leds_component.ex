@@ -1,62 +1,42 @@
 defmodule CeilingUIWeb.Components.LEDsComponent do
   use Phoenix.Component
 
+  alias CeilingUI.Contexts.LGBT50
   alias CeilingUI.Models.CompiledScene.CompiledFrame
   alias CeilingUI.Models.CompiledScene.Frame.Line, as: FrameLine
   alias CeilingUI.Models.CompiledScene.Frame.Line.LEDRGB
   alias CeilingUI.Models.Config.Layout.Line
+  alias CeilingUI.Models.Config.Layout.Line.Segment
 
-  def render(assigns) do
-    ~H"""
-    <% offset = @line_width / 2 %>
-    <div
-      class="grid-container"
-      style={"width: #{@config.width * @grid_multiplier + offset * 2}px; height: #{@config.height * @grid_multiplier + offset * 2}px;"}
-    >
-      <svg
-        width={@config.width * @grid_multiplier + offset}
-        height={@config.height * @grid_multiplier + offset}
-        class="grid"
-      >
-        <%= for color <- colors(@frame) do %>
-          <radialGradient id={"gradient_#{color}"}>
-            <stop offset="0%" style={"stop-color: ##{color}; stop-opacity: 1.0"} />
-            <stop offset="50%" style={"stop-color: ##{color}; stop-opacity: 0.5"} />
-            <stop offset="100%" style={"stop-color: ##{color}; stop-opacity: 0.10"} />
-          </radialGradient>
-        <% end %>
+  @grid_size 600
+  @line_width 8
 
-        <%= for {line, line_index} <- Enum.with_index(@config.layout.lines) do %>
-          <% frame_line = Enum.at(@frame.lines, line_index) %>
-          <%= if frame_line do %>
-            <g class="grid line">
-              <%= for {segment, segment_index} <- Enum.with_index(line.segments) do %>
-                <g class="grid segment">
-                  <%= for led_index <- 0..(segment.length - 1) do %>
-                    <%= if segment.orientation == "horizontal" do %>
-                      <circle
-                        cx={(segment.x + led_index) * @grid_multiplier + offset}
-                        cy={segment.y * @grid_multiplier + offset}
-                        r={@line_width / 2}
-                        style={"fill:url(#gradient_#{hex_color(led_rgb(line, frame_line, segment_index, led_index))}"}
-                      />
-                    <% else %>
-                      <circle
-                        cx={segment.x * @grid_multiplier + offset}
-                        cy={(segment.y + led_index) * @grid_multiplier + offset}
-                        r={@line_width / 2}
-                        style={"fill:url(#gradient_#{hex_color(led_rgb(line, frame_line, segment_index, led_index))}"}
-                      />
-                    <% end %>
-                  <% end %>
-                </g>
-              <% end %>
-            </g>
-          <% end %>
-        <% end %>
-      </svg>
-    </div>
-    """
+  embed_templates "leds_component/*"
+
+  def assigns do
+    %{
+      grid_size: @grid_size,
+      grid_multiplier: grid_multiplier(@grid_size),
+      line_width: @line_width,
+      offset: @line_width,
+      config: LGBT50.config()
+    }
+  end
+
+  defp x_coordinate(assigns, %Segment{} = segment, led_index) do
+    if segment.orientation == "horizontal" do
+      segment.y * assigns.grid_multiplier + assigns.offset
+    else
+      (segment.y + led_index) * assigns.grid_multiplier + assigns.offset
+    end
+  end
+
+  defp y_coordinate(assigns, %Segment{} = segment, led_index) do
+    if segment.orientation == "horizontal" do
+      (segment.x + led_index) * assigns.grid_multiplier + assigns.offset
+    else
+      segment.x * assigns.grid_multiplier + assigns.offset
+    end
   end
 
   defp colors(%CompiledFrame{} = frame) do
@@ -89,5 +69,14 @@ defmodule CeilingUIWeb.Components.LEDsComponent do
 
   defp value_to_color(value) when is_integer(value) do
     String.pad_leading(Integer.to_string(value, 16), 2, "0")
+  end
+
+  defp grid_multiplier(grid_size) do
+    if config = LGBT50.config() do
+      biggest_dimension = max(config.width, config.height)
+      grid_size / biggest_dimension
+    else
+      nil
+    end
   end
 end

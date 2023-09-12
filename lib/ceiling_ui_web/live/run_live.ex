@@ -1,13 +1,11 @@
 defmodule CeilingUIWeb.RunLive do
   use CeilingUIWeb, :live_view
+  use CeilingUIWeb.Live.Back
 
   alias CeilingUI.Contexts.LGBT50
   alias CeilingUI.Contexts.Scenes
   alias CeilingUI.Models.CompiledScene.CompiledFrame
   alias CeilingUIWeb.Components.LEDsComponent
-
-  @grid_size 600
-  @line_width 8
 
   @impl true
   def mount(_params, _session, socket) do
@@ -16,12 +14,10 @@ defmodule CeilingUIWeb.RunLive do
 
     socket =
       socket
-      |> assign(:line_width, @line_width)
-      |> assign(:grid_multiplier, grid_multiplier(@grid_size))
-      |> assign(:config, LGBT50.config())
       |> assign(:scenes, Scenes.all())
       |> assign(:current_scene_name, Scenes.current_scene_name())
       |> assign(:frame, LGBT50.empty_frame())
+      |> assign(:led_component_assigns, LEDsComponent.assigns())
 
     {:ok, socket}
   end
@@ -72,14 +68,5 @@ defmodule CeilingUIWeb.RunLive do
   @impl true
   def handle_info(%{scenes: _}, socket) do
     {:noreply, socket}
-  end
-
-  defp grid_multiplier(grid_size) do
-    if config = LGBT50.config() do
-      biggest_dimension = max(config.width, config.height)
-      grid_size / biggest_dimension
-    else
-      nil
-    end
   end
 end

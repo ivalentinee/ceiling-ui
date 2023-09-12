@@ -13,6 +13,21 @@ defmodule CeilingUI.FileStorage.Scenes do
     end
   end
 
+  def write(dir_path, %Scene{} = scene, old_name \\ "") when is_binary(dir_path) do
+    scene_filename = filename(scene.name)
+    old_scene_filename = filename(old_name)
+
+    with {:ok, json} <- Jason.encode(scene, pretty: true),
+         :ok <- File.write(Path.join(dir_path, scene_filename), json) do
+      if scene_filename != old_scene_filename,
+        do: File.rm(Path.join(dir_path, old_scene_filename))
+
+      {:ok, json}
+    else
+      error -> error
+    end
+  end
+
   defp load_scenes_from_paths(paths) do
     scenes =
       paths
@@ -57,5 +72,10 @@ defmodule CeilingUI.FileStorage.Scenes do
       false -> {:error, "Directory #{dir_path} does not exist"}
       error -> error
     end
+  end
+
+  defp filename(name) when is_binary(name) do
+    normalized_name = Regex.replace(~r/[^\p{L}0-9-+]/, name, "_")
+    "#{normalized_name}.json"
   end
 end

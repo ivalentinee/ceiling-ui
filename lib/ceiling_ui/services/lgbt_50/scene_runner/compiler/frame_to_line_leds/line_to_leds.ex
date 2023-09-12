@@ -21,7 +21,8 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs.LineToL
     for _ <- 1..length, do: %LEDRGB{r: 0, g: 0, b: 0}
   end
 
-  defp segment_color_to_leds({%LayoutLineSegment{length: length}, %Segment{r: r, g: g, b: b}}) do
+  defp segment_color_to_leds({%LayoutLineSegment{length: length}, %Segment{color: color}}) do
+    {r, g, b} = color_to_rgb(color)
     for _ <- 1..length, do: %LEDRGB{r: r, g: g, b: b}
   end
 
@@ -34,5 +35,16 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs.LineToL
          segments: segments
        }) do
     {layout_line_segment, Enum.at(segments, index)}
+  end
+
+  def color_to_rgb(color) when is_binary(color) do
+    with <<_::binary-size(1), r::binary-size(2), g::binary-size(2), b::binary-size(2)>> <- color,
+         {r, _} <- Integer.parse(r, 16),
+         {g, _} <- Integer.parse(g, 16),
+         {b, _} <- Integer.parse(b, 16) do
+      {r, g, b}
+    else
+      _ -> {0, 0, 0}
+    end
   end
 end
