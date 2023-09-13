@@ -24,6 +24,8 @@ defmodule CeilingUI.Services.LGBT50.Config do
       Logger.info(
         "Config file '#{filename}' of #{config.width}✕#{config.height} successfully loaded"
       )
+
+      {:ok, config}
     else
       {:error, error = %Changeset{}} ->
         Logger.warning("Config file '#{filename}' loading error: '#{display_errors(error)}'")
