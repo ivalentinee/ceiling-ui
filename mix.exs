@@ -29,7 +29,7 @@ defmodule CeilingUI.MixProject do
 
     File.cp(
       "config/lgbt_50.default.json",
-      "#{release.path}/config/lgbt_50.json"
+      "#{release.path}/config/lgbt_50.default.json"
     )
 
     release
