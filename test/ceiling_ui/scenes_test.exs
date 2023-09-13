@@ -87,6 +87,7 @@ defmodule CeilingUI.ScenesTest do
 
   defp parse_messages(full_message) when is_list(full_message) do
     full_message
+    |> remove_separator()
     |> Enum.reverse()
     |> Enum.reject(&(&1 == ?]))
     |> Enum.reduce([[]], fn char, [message | messages] ->
@@ -109,5 +110,9 @@ defmodule CeilingUI.ScenesTest do
     line.segments
     |> Enum.map(& &1.length)
     |> Enum.reduce(&+/2)
+  end
+
+  defp remove_separator(value_list) when is_list(value_list) do
+    Enum.filter(value_list, fn item -> item != ?, end)
   end
 end

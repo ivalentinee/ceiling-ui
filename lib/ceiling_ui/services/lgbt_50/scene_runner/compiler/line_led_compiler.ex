@@ -4,6 +4,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.LineLEDsToMessages do
 
   @begin_message ~c"["
   @end_message ~c"]"
+  @value_separator ?,
 
   def leds_to_messages(%Line{led_rgb: led_rgb}, line_index, offset \\ 0)
       when is_integer(line_index) do
@@ -20,7 +21,8 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.LineLEDsToMessages do
        when is_integer(color) and is_integer(line_index) and is_integer(offset) and
               is_list(value_list) do
     chunk_preambule = [color, line_index, offset]
-    @begin_message ++ chunk_preambule ++ value_list ++ @end_message
+    message = Enum.intersperse(chunk_preambule ++ value_list, @value_separator)
+    @begin_message ++ message ++ @end_message
   end
 
   defp split_line_leds_to_rgb(led_rgb) when is_list(led_rgb) do
