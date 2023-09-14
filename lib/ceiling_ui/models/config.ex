@@ -12,18 +12,20 @@ defmodule CeilingUI.Models.Config do
     field(:device_path, :string)
     field(:width, :integer)
     field(:height, :integer)
+    field(:encoding, :string, default: "binary")
 
     embeds_one(:layout, CeilingUI.Models.Config.Layout)
   end
 
   def changeset(struct, params) do
     struct
-    |> cast(params, [:min_frame_timeout, :device_path])
+    |> cast(params, [:min_frame_timeout, :device_path, :encoding])
     |> cast_embed(:layout, required: true)
     |> validate_required([:min_frame_timeout, :device_path])
     |> validate_number(:min_frame_timeout, greater_than: 0)
     |> put_width_and_height()
     |> validate_required([:width, :height])
+    |> validate_inclusion(:encoding, ["binary", "characters"])
   end
 
   defp put_width_and_height(%Ecto.Changeset{} = changeset) do
