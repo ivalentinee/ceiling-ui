@@ -1,6 +1,6 @@
 defmodule CeilingUI.Contexts.LGBT50 do
   alias CeilingUI.Models.CompiledFrame
-  alias CeilingUI.Models.Scene.Frame
+  alias CeilingUI.Models.Scene
   alias CeilingUI.Services.LGBT50.Config
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler
   alias Phoenix.PubSub
@@ -17,8 +17,8 @@ defmodule CeilingUI.Contexts.LGBT50 do
     %CompiledFrame{lgbt_50_messages: [], lines: []}
   end
 
-  def compile_frame(%Frame{} = frame) do
-    Compiler.compile_frame(frame)
+  def compile_frame(%Scene{} = scene, frame_number) when is_number(frame_number) do
+    Compiler.compile_frame(scene, frame_number)
   end
 
   def subscribe do

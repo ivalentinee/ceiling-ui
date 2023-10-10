@@ -27,7 +27,17 @@ defmodule CeilingUI.Services.LGBT50.Transmitter do
 
   @impl true
   def handle_cast({:send_message, message}, device_descriptor) when is_list(message) do
-    if device_descriptor, do: :file.write(device_descriptor, message)
+    if device_descriptor do
+      :telemetry.span(
+        [:ceiling_ui, :transmitter, :send_message],
+        %{},
+        fn ->
+          result = :file.write(device_descriptor, message)
+          {result, %{}}
+        end
+      )
+    end
+
     {:noreply, device_descriptor}
   end
 

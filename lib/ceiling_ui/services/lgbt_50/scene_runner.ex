@@ -34,21 +34,22 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
       if state, do: stop(state.timer)
       {:ok, timer} = Timer.start_link(Compiler.frame_timeout(scene))
 
-      first_frame = Compiler.compile_frame(Enum.at(scene.frames, 0))
+      current_time = System.monotonic_time()
+      first_frame = Compiler.compile_frame(scene, 0)
+
       new_state = %State{
         scene: scene,
         current_frame: first_frame,
-        next_frame: nil,
+        next_frame: first_frame,
         frame_index: 0,
         timer: timer,
-        frame_compiler:
-          Compiler.compile_frame_async(Enum.at(scene.frames, get_next_frame_index(scene, 0)))
+        frame_compiler: nil,
+        frame_displayed_at: current_time
       }
 
-      display_frame(first_frame)
+      SceneRunner.tick()
 
       if animated?(scene) do
-        SceneRunner.tick()
         Timer.start(timer)
       end
 
@@ -70,12 +71,24 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner do
       |> Map.put(:frame_index, next_frame_index)
       |> Map.put(
         :frame_compiler,
-        Compiler.compile_frame_async(Enum.at(state.scene.frames, next_frame_index))
+        Compiler.compile_frame_async(state.scene, next_frame_index)
       )
 
     if state.next_frame do
       display_frame(state.next_frame)
-      {:noreply, Map.put(new_state, :current_frame, state.next_frame)}
+      current_time = System.monotonic_time()
+      display_time = current_time - state.frame_displayed_at
+
+      :telemetry.execute(
+        [:ceiling_ui, :scene_runner, :display_frame],
+        %{duration: display_time},
+        %{}
+      )
+
+      {:noreply,
+       new_state
+       |> Map.put(:current_frame, state.next_frame)
+       |> Map.put(:frame_displayed_at, current_time)}
     else
       {:noreply, new_state}
     end

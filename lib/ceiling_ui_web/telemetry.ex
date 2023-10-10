@@ -21,6 +21,17 @@ defmodule CeilingUIWeb.Telemetry do
 
   def metrics do
     [
+      # CeilingUI Metrics
+      last_value("ceiling_ui.scene_runner.compile_frame.stop.duration",
+        unit: {:native, :millisecond}
+      ),
+      last_value("ceiling_ui.scene_runner.display_frame.duration",
+        unit: {:native, :millisecond}
+      ),
+      last_value("ceiling_ui.transmitter.send_message.stop.duration",
+        unit: {:native, :millisecond}
+      ),
+
       # Phoenix Metrics
       summary("phoenix.endpoint.start.system_time",
         unit: {:native, :millisecond}

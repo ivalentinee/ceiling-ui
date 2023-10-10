@@ -113,8 +113,9 @@ defmodule CeilingUIWeb.Live.Editor.SceneEditor do
   end
 
   def compiled_frame(assigns) do
-    if current_frame = get_current_frame(assigns) do
-      LGBT50.compile_frame(current_frame)
+    if get_current_frame(assigns) do
+      scene_with_frames = Map.put(assigns.scene, :frames, get_frames(assigns))
+      LGBT50.compile_frame(scene_with_frames, assigns.current_frame_index)
     else
       LGBT50.empty_frame()
     end

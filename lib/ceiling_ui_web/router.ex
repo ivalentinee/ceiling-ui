@@ -1,5 +1,6 @@
 defmodule CeilingUIWeb.Router do
   use CeilingUIWeb, :router
+  import Phoenix.LiveDashboard.Router
 
   pipeline :browser do
     plug :accepts, ["html"]
@@ -26,5 +27,10 @@ defmodule CeilingUIWeb.Router do
     post "/scenes/run", SceneController, :run
     post "/scenes/stop", SceneController, :stop
     post "/scenes/reload", SceneController, :reload
+  end
+
+  scope "/dashboard" do
+    pipe_through :browser
+    live_dashboard "/", metrics: CeilingUIWeb.Telemetry
   end
 end
