@@ -4,7 +4,7 @@ defmodule CeilingUIWeb.RunLive do
 
   alias CeilingUI.Contexts.LGBT50
   alias CeilingUI.Contexts.Scenes
-  alias CeilingUI.Models.CompiledScene.CompiledFrame
+  alias CeilingUI.Models.CompiledFrame
   alias CeilingUIWeb.Components.LEDsComponent
 
   @impl true

@@ -1,5 +1,5 @@
 defmodule CeilingUI.Contexts.LGBT50 do
-  alias CeilingUI.Models.CompiledScene.CompiledFrame
+  alias CeilingUI.Models.CompiledFrame
   alias CeilingUI.Models.Scene.Frame
   alias CeilingUI.Services.LGBT50.Config
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler

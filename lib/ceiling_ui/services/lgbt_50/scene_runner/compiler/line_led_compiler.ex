@@ -1,6 +1,6 @@
 defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.LineLEDsToMessages do
-  alias CeilingUI.Models.CompiledScene.Frame.Line
-  alias CeilingUI.Models.CompiledScene.Frame.Line.LEDRGB
+  alias CeilingUI.Models.CompiledFrame.Line
+  alias CeilingUI.Models.CompiledFrame.Line.LEDRGB
   alias CeilingUI.Services.LGBT50.Config
 
   @begin_message ~c"["

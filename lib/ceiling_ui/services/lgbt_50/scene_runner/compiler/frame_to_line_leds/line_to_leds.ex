@@ -1,6 +1,6 @@
 defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs.LineToLEDs do
-  alias CeilingUI.Models.CompiledScene.Frame.Line, as: CompiledLine
-  alias CeilingUI.Models.CompiledScene.Frame.Line.LEDRGB
+  alias CeilingUI.Models.CompiledFrame.Line, as: CompiledLine
+  alias CeilingUI.Models.CompiledFrame.Line.LEDRGB
   alias CeilingUI.Models.Config.Layout.Line, as: LayoutLine
   alias CeilingUI.Models.Config.Layout.Line.Segment, as: LayoutLineSegment
   alias CeilingUI.Models.Scene.Frame.Line

@@ -32,7 +32,7 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Timer do
 
   @impl true
   def handle_info(:on_timeout, timeout) do
-    SceneRunner.run_next_frame()
+    SceneRunner.tick()
     on_timeout(self(), timeout)
     {:noreply, timeout}
   end

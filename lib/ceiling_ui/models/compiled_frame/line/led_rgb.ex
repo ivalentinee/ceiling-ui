@@ -1,4 +1,4 @@
-defmodule CeilingUI.Models.CompiledScene.Frame.Line.LEDRGB do
+defmodule CeilingUI.Models.CompiledFrame.Line.LEDRGB do
   use Ecto.Schema
 
   @primary_key false

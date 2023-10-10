@@ -1,20 +1,21 @@
 defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
-  alias CeilingUI.Models.CompiledScene
-  alias CeilingUI.Models.CompiledScene.CompiledFrame
+  alias CeilingUI.Models.CompiledFrame
   alias CeilingUI.Models.Scene
   alias CeilingUI.Models.Scene.Frame
   alias CeilingUI.Services.LGBT50.Config
+  alias CeilingUI.Services.LGBT50.SceneRunner
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler.FrameToLineLEDs
   alias CeilingUI.Services.LGBT50.SceneRunner.Compiler.LineLEDsToMessages
 
-  def compile_scene(%Scene{} = scene) do
-    compiled_frames = Enum.map(scene.frames, &compile_frame/1)
+  def compile_frame_async(%Frame{} = frame) do
+    spawn(fn ->
+      frame = compile_frame(frame)
+      SceneRunner.frame_ready(frame)
+    end)
+  end
 
-    %CompiledScene{
-      name: scene.name,
-      frame_timeout_ms: frame_timeout(scene),
-      frames: compiled_frames
-    }
+  def stop(frame_compiler) when is_pid(frame_compiler) do
+    Process.exit(frame_compiler, :kill)
   end
 
   def compile_frame(%Frame{} = frame) do
@@ -27,13 +28,16 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
         LineLEDsToMessages.leds_to_messages(line, index)
       end)
 
+    full_message = build_full_message(line_messages)
+
     %CompiledFrame{
+      lines: line_leds,
       lgbt_50_messages: line_messages,
-      lines: line_leds
+      lgbt_50_full_message: full_message
     }
   end
 
-  defp frame_timeout(%Scene{} = scene) do
+  def frame_timeout(%Scene{} = scene) do
     if scene.frame_timeout_ms do
       if scene.frame_timeout_ms > min_frame_timeout() do
         scene.frame_timeout_ms
@@ -47,4 +51,10 @@ defmodule CeilingUI.Services.LGBT50.SceneRunner.Compiler do
 
   defp min_frame_timeout,
     do: Config.get().min_frame_timeout
+
+  defp build_full_message(lgbt_50_messages) when is_list(lgbt_50_messages) do
+    lgbt_50_messages
+    |> Enum.reverse()
+    |> Enum.reduce(&++/2)
+  end
 end

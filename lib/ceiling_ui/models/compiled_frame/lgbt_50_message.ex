@@ -1,4 +1,4 @@
-defmodule CeilingUI.Models.CompiledScene.Frame.LGBT50Message do
+defmodule CeilingUI.Models.CompiledFrame.LGBT50Message do
   use Ecto.Schema
 
   @primary_key false

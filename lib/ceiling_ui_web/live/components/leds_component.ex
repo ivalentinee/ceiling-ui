@@ -2,9 +2,9 @@ defmodule CeilingUIWeb.Components.LEDsComponent do
   use Phoenix.Component
 
   alias CeilingUI.Contexts.LGBT50
-  alias CeilingUI.Models.CompiledScene.CompiledFrame
-  alias CeilingUI.Models.CompiledScene.Frame.Line, as: FrameLine
-  alias CeilingUI.Models.CompiledScene.Frame.Line.LEDRGB
+  alias CeilingUI.Models.CompiledFrame
+  alias CeilingUI.Models.CompiledFrame.Line, as: FrameLine
+  alias CeilingUI.Models.CompiledFrame.Line.LEDRGB
   alias CeilingUI.Models.Config.Layout.Line
   alias CeilingUI.Models.Config.Layout.Line.Segment
 

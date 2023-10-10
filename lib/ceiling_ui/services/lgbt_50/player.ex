@@ -2,7 +2,7 @@ defmodule CeilingUI.Services.LGBT50.Player do
   use GenServer
 
   alias CeilingUI.Contexts.LGBT50
-  alias CeilingUI.Models.CompiledScene.CompiledFrame
+  alias CeilingUI.Models.CompiledFrame
 
   def start_link(_) do
     GenServer.start_link(__MODULE__, nil, name: __MODULE__)
