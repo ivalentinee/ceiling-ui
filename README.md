@@ -25,16 +25,12 @@ Move along, nothing to see here.
 
 - `POST /api/scenes/reload` reloads all scenes from filesystem
 
-## Build a release
-Using docker-compose:
+## Build a release (linux/arm64)
 ```shell
-docker-compose run --rm web bash -c "MIX_ENV=prod NODE_ENV=production mix assets.deploy && MIX_ENV=prod mix release ceiling_ui && tar -C "./_build/prod/rel/${RELEASE_NAME}" -cf release.tar ./"
-```
-
-Using just docker:
-```shell
-docker build -t ceiling_ui_release .
-docker run --rm -v $(pwd):/build ceiling_ui_release bash -c "cp /app/release.tar /build/release.tar"
+docker build -t ceiling_ui --target=dev .
+docker run --rm -v $(pwd):/app ceiling_ui bash -c "MIX_ENV=prod mix do assets.deploy, mix phx.digest"
+docker build -t ceiling_ui_arm64 . -f Dockerfile.arm64
+docker run --rm -v $(pwd):/build --platform=linux/arm64 ceiling_ui_arm64 bash -c "cp /app/release.tar /build/release.tar"
 ```
 
 ## Run a release
