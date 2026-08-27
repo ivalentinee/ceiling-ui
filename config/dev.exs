@@ -13,26 +13,17 @@ config :ceiling_ui, CeilingUIWeb.Endpoint,
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
-  secret_key_base: "JG7QYbOZASDHCI9SCF8qOrJ4fjWAQFHZxDVksj12p00V29YsjCN1uMRMyr+XVt9/",
+  secret_key_base: "X+IV9JgT55RDwVH8YOr6JoZdTSmlhV9OnxbEqJr3AeMzYQ/oVVFfVBvx/rvra9O8",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:default, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:default, ~w(--watch)]}
-  ]
-
-# Watch static and templates for browser reloading.
-config :ceiling_ui, CeilingUIWeb.Endpoint,
-  live_reload: [
-    patterns: [
-      ~r"priv/static/.*(js|css|png|jpeg|jpg|gif|svg)$",
-      ~r"lib/ceiling_ui_web/(controllers|live|components)/.*(ex|heex)$"
-    ]
+    esbuild: {Esbuild, :install_and_run, [:ceiling_ui, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:ceiling_ui, ~w(--watch)]}
   ]
 
 # Enable dev routes for dashboard and mailbox
 config :ceiling_ui, dev_routes: true
 
 # Do not include metadata nor timestamps in development logs
-config :logger, :console, format: "[$level] $message\n"
+config :logger, :default_formatter, format: "[$level] $message\n"
 
 # Set a higher stacktrace during development. Avoid configuring such
 # in production as building large stacktraces may be expensive.
@@ -40,3 +31,8 @@ config :phoenix, :stacktrace_depth, 20
 
 # Initialize plugs at runtime for faster development compilation
 config :phoenix, :plug_init_mode, :runtime
+
+config :phoenix_live_view,
+  debug_heex_annotations: true,
+  debug_attributes: true,
+  enable_expensive_runtime_checks: true

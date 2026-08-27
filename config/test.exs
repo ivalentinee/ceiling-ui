@@ -1,20 +1,20 @@
 import Config
 
-# We don't run a server during test. If one is required,
-# you can enable the server option below.
+config :ceiling_ui, :scene_path, "test/support/data/scenes"
+config :ceiling_ui, :lgbt_50_config_path, "test/support/data/lgbt_50_config.json"
+config :ceiling_ui, :lgbt_50_transmitter, CeilingUI.Test.Services.LGBT50.Transmitter
+
 config :ceiling_ui, CeilingUIWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: 4002],
-  secret_key_base: "kJvcoz1dFXp6SDgvtg3wmIjy/Zg2DxrxwIOyh8sgPiWH1stmw/89I3Omo8bmEQm3",
+  secret_key_base: "6z/K3LrPN3Cf+IJrUckzYctQMLg5PeJ5sUecildDTwBgsPTps12xqgpKAJXL7X2F",
   server: false
 
-config :ceiling_ui, :scene_path, "test/support/data/scenes"
-
-# Print only warnings and errors during test
 config :logger, level: :warning
 
-# Initialize plugs at runtime for faster test compilation
 config :phoenix, :plug_init_mode, :runtime
 
-config :ceiling_ui, :lgbt_50_config_path, "test/support/data/lgbt_50_config.json"
+config :phoenix_live_view,
+  enable_expensive_runtime_checks: true
 
-config :ceiling_ui, :lgbt_50_transmitter, CeilingUI.Test.Services.LGBT50.Transmitter
+config :phoenix,
+  sort_verified_routes_query_params: true

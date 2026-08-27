@@ -1,6 +1,4 @@
 defmodule CeilingUI.Contexts.Scenes do
-  require Logger
-
   alias __MODULE__.CRUD
   alias __MODULE__.Run
   alias __MODULE__.Storage

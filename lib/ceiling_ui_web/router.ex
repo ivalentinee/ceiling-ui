@@ -1,10 +1,13 @@
 defmodule CeilingUIWeb.Router do
   use CeilingUIWeb, :router
-  import Phoenix.LiveDashboard.Router
 
   pipeline :browser do
     plug :accepts, ["html"]
+    plug :fetch_session
+    plug :fetch_live_flash
     plug :put_root_layout, html: {CeilingUIWeb.Layouts, :root}
+    plug :protect_from_forgery
+    plug :put_secure_browser_headers
   end
 
   pipeline :api do
@@ -14,11 +17,8 @@ defmodule CeilingUIWeb.Router do
 
   scope "/", CeilingUIWeb do
     pipe_through :browser
-    live "/", CeilingLive
-    live "/editor", EditorLive
-    live "/editor/new", Editor.NewLive
-    live "/editor/edit/:scene_name", Editor.EditLive
-    live "/run", RunLive
+
+    get "/", PageController, :home
   end
 
   scope "/api", CeilingUIWeb.API do
@@ -29,8 +29,13 @@ defmodule CeilingUIWeb.Router do
     post "/scenes/reload", SceneController, :reload
   end
 
-  scope "/dashboard" do
-    pipe_through :browser
-    live_dashboard "/", metrics: CeilingUIWeb.Telemetry
+  if Application.compile_env(:ceiling_ui, :dev_routes) do
+    import Phoenix.LiveDashboard.Router
+
+    scope "/dev" do
+      pipe_through :browser
+
+      live_dashboard "/dashboard", metrics: CeilingUIWeb.Telemetry
+    end
   end
 end

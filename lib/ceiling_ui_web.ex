@@ -38,9 +38,9 @@ defmodule CeilingUIWeb do
 
   def controller do
     quote do
-      use Phoenix.Controller,
-        formats: [:html, :json],
-        layouts: [html: CeilingUIWeb.Layouts]
+      use Phoenix.Controller, formats: [:html, :json]
+
+      use Gettext, backend: CeilingUIWeb.Gettext
 
       import Plug.Conn
 
@@ -79,12 +79,16 @@ defmodule CeilingUIWeb do
 
   defp html_helpers do
     quote do
+      # Translation
+      use Gettext, backend: CeilingUIWeb.Gettext
+
       # HTML escaping functionality
       import Phoenix.HTML
-      # Core UI components and translation
+      # Core UI components
       import CeilingUIWeb.CoreComponents
 
-      # Shortcut for generating JS commands
+      # Common modules used in templates
+      alias CeilingUIWeb.Layouts
       alias Phoenix.LiveView.JS
 
       # Routes generation with the ~p sigil
@@ -102,7 +106,7 @@ defmodule CeilingUIWeb do
   end
 
   @doc """
-  When used, dispatch to the appropriate controller/view/etc.
+  When used, dispatch to the appropriate controller/live_view/etc.
   """
   defmacro __using__(which) when is_atom(which) do
     apply(__MODULE__, which, [])

@@ -1,4 +1,4 @@
-FROM elixir:1.15.4-slim AS dev
+FROM elixir:1.20.3 AS dev
 
 EXPOSE 4000
 
@@ -7,7 +7,7 @@ ENV NODE_ENV=development
 RUN useradd --uid 1000 -U -ms /bin/bash elixir
 
 RUN apt-get update && \
-    apt-get install -y inotify-tools build-essential && \
+    apt-get install -y ca-certificates inotify-tools build-essential && \
     apt-get clean
 
 RUN mix local.hex --force && mix local.rebar --force && \
@@ -30,7 +30,7 @@ RUN mix deps.get && mix assets.deploy && mix release $RELEASE_NAME
 RUN tar -C "./_build/prod/rel/${RELEASE_NAME}" -cf release.tar ./
 
 ## Release
-FROM elixir:1.15.4-slim AS release
+FROM elixir:1.20.3-slim AS release
 
 RUN mkdir /app
 WORKDIR /app

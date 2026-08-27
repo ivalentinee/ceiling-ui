@@ -11,7 +11,7 @@ defmodule CeilingUIWeb.API.SceneController do
   def run(conn, %{"name" => scene_name}) when is_binary(scene_name) do
     case Scenes.run(scene_name) do
       :ok -> render(conn, :success, [])
-      {:error, :not_found} -> render(Web.ErrorView, "404_page.json", conn: conn)
+      {:error, :not_found} -> render(conn, CeilingUIWeb.ErrorJSON, "404_page.json")
     end
   end
 
