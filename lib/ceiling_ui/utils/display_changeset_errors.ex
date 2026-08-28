@@ -3,11 +3,15 @@ defmodule CeilingUI.Utils.DisplayChangesetErrors do
 
   def display_errors(%Changeset{} = changeset) do
     changeset
-    |> Changeset.traverse_errors(fn {msg, opts} ->
+    |> traverse_errors()
+    |> Jason.encode!()
+  end
+
+  def traverse_errors(%Changeset{} = changeset) do
+    Changeset.traverse_errors(changeset, fn {msg, opts} ->
       Regex.replace(~r"%{(\w+)}", msg, fn _, key ->
         opts |> Keyword.get(String.to_existing_atom(key), key) |> to_string()
       end)
     end)
-    |> Jason.encode!()
   end
 end

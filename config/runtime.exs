@@ -5,6 +5,9 @@ config :ceiling_ui,
        Application.get_env(:ceiling_ui, :lgbt_50_config_path) ||
          System.get_env("LGBT_50_CONF_PATH") || "config/lgbt_50.json"
 
+{:ok, config} = CeilingUI.Config.load(Application.get_env(:ceiling_ui, :lgbt_50_config_path))
+config :ceiling_ui, :config, config
+
 if config_env() == :dev do
   # Reload browser tabs when matching files change.
   config :ceiling_ui, CeilingUIWeb.Endpoint,

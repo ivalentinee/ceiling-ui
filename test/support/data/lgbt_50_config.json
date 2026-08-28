@@ -3,42 +3,9 @@
   "device_path": "/dev/null",
   "layout": {
     "lines": [
-      {
-        "segments": [
-          {"orientation": "horizontal", "x": 0, "y": 0, "length": 60},
-          {"orientation": "horizontal", "x": 60, "y": 0, "length": 60}
-        ]
-      },
-      {
-        "segments": [
-          {"orientation": "horizontal", "x": 0, "y": 60, "length": 60},
-          {"orientation": "horizontal", "x": 60, "y": 60, "length": 60}
-        ]
-      },
-      {
-        "segments": [
-          {"orientation": "horizontal", "x": 0, "y": 119, "length": 60},
-          {"orientation": "horizontal", "x": 60, "y": 119, "length": 60}
-        ]
-      },
-      {
-        "segments": [
-          {"orientation": "vertical", "x": 0, "y": 1, "length": 58},
-          {"orientation": "vertical", "x": 0, "y": 61, "length": 58}
-        ]
-      },
-      {
-        "segments": [
-          {"orientation": "vertical", "x": 60, "y": 1, "length": 58},
-          {"orientation": "vertical", "x": 60, "y": 61, "length": 58}
-        ]
-      },
-      {
-        "segments": [
-          {"orientation": "vertical", "x": 119, "y": 1, "length": 58},
-          {"orientation": "vertical", "x": 119, "y": 61, "length": 58}
-        ]
-      }
+      { "led_length": 100 },
+	  { "led_length": 50 },
+	  { "led_length": 120 }
     ]
   }
 }
