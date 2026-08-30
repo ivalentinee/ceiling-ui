@@ -23,10 +23,13 @@ defmodule CeilingUIWeb.Router do
 
   scope "/api", CeilingUIWeb.API do
     pipe_through :api
-    get "/scenes", SceneController, :index
-    post "/scenes/run", SceneController, :run
-    post "/scenes/stop", SceneController, :stop
-    post "/scenes/reload", SceneController, :reload
+
+    get "/zones", ZoneController, :index
+    post "/zones/run", ZoneController, :run
+    post "/zones/stop", ZoneController, :stop
+
+    # get "/scenes", SceneController, :index
+    # post "/scenes/reload", SceneController, :reload
   end
 
   if Application.compile_env(:ceiling_ui, :dev_routes) do

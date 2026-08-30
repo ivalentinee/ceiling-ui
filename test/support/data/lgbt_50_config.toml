@@ -1,0 +1,17 @@
+min_frame_timeout = 15
+device_path = "/dev/null"
+
+[[layout.zones]]
+name = "zone-1"
+lines = [
+  { number = 0, led_length = 100 },
+  { number = 1, led_length = 50 },
+  { number = 3, led_length = 120 },
+  { number = 4, led_length = 120 }
+]
+
+[[layout.zones]]
+name = "zone-2"
+lines = [
+  { number = 3, led_length = 40 }
+]

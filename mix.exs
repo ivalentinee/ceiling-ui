@@ -76,7 +76,7 @@ defmodule CeilingUI.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:polymorphic_embed, "~> 5.0"},
+      {:toml_elixir, "~> 3.0.0"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false}
     ]
   end

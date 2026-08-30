@@ -1,8 +1,8 @@
-defmodule CeilingUI.Player.Preview do
+defmodule CeilingUI.Zones.Preview do
   use GenServer
 
   # alias CeilingUI.Contexts.LGBT50
-  alias CeilingUI.Player.SceneRunner.Compiler.Frame
+  alias CeilingUI.Zones.ZoneRunner.Render.Frame
 
   def start_link(_) do
     GenServer.start_link(__MODULE__, nil, name: __MODULE__)

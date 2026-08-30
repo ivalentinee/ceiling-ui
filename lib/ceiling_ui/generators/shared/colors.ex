@@ -1,18 +1,26 @@
 defmodule CeilingUI.Generators.Shared.Colors do
   alias CeilingUI.Generators.Shared.Offset
-  alias CeilingUI.Player.SceneRunner.Compiler
+  alias CeilingUI.Zones.ZoneRunner.Render.Frame
 
   def leds_by_colors(
-        {%{led_length: led_length} = _layout_line,
-         %{colors: _colors, mode: "gradient"} = _frame_line}
+        {%{led_length: led_length, number: number} = _layout_line, nil = _frame_line}
       ) do
-    # NOTE: "gradient" is not implemented
-    led_rgb = for _ <- 1..led_length, do: %Compiler.Frame.Line.LEDRGB{r: 0, g: 0, b: 0}
-    %Compiler.Frame.Line{led_rgb: led_rgb}
+    led_rgb = for _ <- 1..led_length, do: %Frame.Line.LEDRGB{r: 0, g: 0, b: 0}
+    %Frame.Line{led_rgb: led_rgb, number: number}
   end
 
   def leds_by_colors(
-        {%{led_length: led_length} = _layout_line, %{colors: colors, mode: "blocks"} = frame_line}
+        {%{led_length: led_length, number: number} = _layout_line,
+         %{colors: _colors, mode: "gradient"} = _frame_line}
+      ) do
+    # NOTE: "gradient" is not implemented
+    led_rgb = for _ <- 1..led_length, do: %Frame.Line.LEDRGB{r: 0, g: 0, b: 0}
+    %Frame.Line{led_rgb: led_rgb, number: number}
+  end
+
+  def leds_by_colors(
+        {%{led_length: led_length, number: number} = _layout_line,
+         %{colors: colors, mode: "blocks"} = frame_line}
       ) do
     block_size = round(led_length / Enum.count(colors))
 
@@ -20,17 +28,18 @@ defmodule CeilingUI.Generators.Shared.Colors do
       for led_number <- 0..(led_length - 1) do
         block_number = div(led_number, block_size)
         color = Enum.at(colors, block_number)
-        %Compiler.Frame.Line.LEDRGB{r: color.r, g: color.g, b: color.b}
+        %Frame.Line.LEDRGB{r: color.r, g: color.g, b: color.b}
       end
 
-    %Compiler.Frame.Line{led_rgb: Offset.offset(frame_line, led_rgb)}
+    %Frame.Line{led_rgb: Offset.offset(frame_line, led_rgb), number: number}
   end
 
   def leds_by_colors(
-        {%{led_length: led_length} = _layout_line, %{colors: _colors, mode: "led"} = _frame_line}
+        {%{led_length: led_length, number: number} = _layout_line,
+         %{colors: _colors, mode: "led"} = _frame_line}
       ) do
     # NOTE: "led" is not implemented
-    led_rgb = for _ <- 1..led_length, do: %Compiler.Frame.Line.LEDRGB{r: 0, g: 0, b: 0}
-    %Compiler.Frame.Line{led_rgb: led_rgb}
+    led_rgb = for _ <- 1..led_length, do: %Frame.Line.LEDRGB{r: 0, g: 0, b: 0}
+    %Frame.Line{led_rgb: led_rgb, number: number}
   end
 end

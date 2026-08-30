@@ -1,7 +1,7 @@
 import Config
 
 config :ceiling_ui, :scene_path, "test/support/data/scenes"
-config :ceiling_ui, :lgbt_50_config_path, "test/support/data/lgbt_50_config.json"
+config :ceiling_ui, :lgbt_50_config_path, "test/support/data/lgbt_50_config.toml"
 config :ceiling_ui, :lgbt_50_transmitter, CeilingUI.Test.LGBT50.Transmitter
 
 config :ceiling_ui, CeilingUIWeb.Endpoint,

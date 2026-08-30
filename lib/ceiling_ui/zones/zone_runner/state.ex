@@ -1,26 +1,39 @@
-defmodule CeilingUI.Player.SceneRunner.State do
+defmodule CeilingUI.Zones.ZoneRunner.State do
+  alias CeilingUI.Config.Layout.Zone
   alias CeilingUI.Generators.Collection, as: Generators
   alias CeilingUI.Scenes.Scene
 
   @enforce_keys [
+    :zone,
     :scene,
     :generator,
     :frame,
     :timer,
-    :frame_compiler
+    :render
   ]
   defstruct @enforce_keys
 
-  def build_state_from_scene(%Scene{} = scene, timer)
-      when is_pid(timer) do
+  def blank_state(%{zone: %Zone{} = zone}) do
+    %__MODULE__{
+      zone: zone,
+      scene: nil,
+      generator: nil,
+      frame: nil,
+      timer: nil,
+      render: nil
+    }
+  end
+
+  def build_state_from_scene(%__MODULE__{} = state, %Scene{} = scene) do
     generator = Generators.find(scene)
 
     %__MODULE__{
+      zone: state.zone,
       scene: scene,
       generator: generator,
       frame: nil,
-      timer: timer,
-      frame_compiler: nil
+      timer: nil,
+      render: nil
     }
   end
 

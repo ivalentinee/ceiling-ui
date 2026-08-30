@@ -6,21 +6,27 @@ defmodule CeilingUI.LGBT50.Encoder do
   Sends color per message: `[r,<line number>,<offset = 0>,<comma-separated-values>]`, e.g. `[r,1,0,126,15,0][g,1,0,27,0,35][b,1,0,14,88,282]`
   """
 
-  alias CeilingUI.Player.SceneRunner.Compiler.Frame.Line
-  alias CeilingUI.Player.SceneRunner.Compiler.Frame.Line.LEDRGB
+  alias CeilingUI.Zones.ZoneRunner.Render.Frame.Line
+  alias CeilingUI.Zones.ZoneRunner.Render.Frame.Line.LEDRGB
 
   @begin_message ~c"["
   @end_message ~c"]"
   @value_separator ?,
 
-  def leds_to_messages(%Line{led_rgb: led_rgb}, line_index)
-      when is_integer(line_index) do
+  def concat_messages(lgbt_50_messages) when is_list(lgbt_50_messages) do
+    lgbt_50_messages
+    |> Enum.reverse()
+    |> Enum.reduce(&++/2)
+  end
+
+  def leds_to_messages(%Line{led_rgb: led_rgb, number: line_number})
+      when is_integer(line_number) do
     {r_list, g_list, b_list} = split_line_leds_to_rgb(led_rgb)
 
     [
-      color_value_list_to_color_message(?r, line_index, r_list),
-      color_value_list_to_color_message(?g, line_index, g_list),
-      color_value_list_to_color_message(?b, line_index, b_list)
+      color_value_list_to_color_message(?r, line_number, r_list),
+      color_value_list_to_color_message(?g, line_number, g_list),
+      color_value_list_to_color_message(?b, line_number, b_list)
     ]
   end
 

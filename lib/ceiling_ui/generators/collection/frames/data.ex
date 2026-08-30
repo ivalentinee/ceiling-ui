@@ -44,7 +44,7 @@ defmodule CeilingUI.Generators.Collection.Frames.Data do
 
   def line_changeset(struct, params) do
     struct
-    |> cast(params, [:mode])
+    |> cast(normalize_color_params(params), [:mode])
     |> cast_line_offset(params)
     |> validate_inclusion(:mode, @line_modes)
     |> validate_number(:offset, greater_than: 0)
@@ -89,5 +89,11 @@ defmodule CeilingUI.Generators.Collection.Frames.Data do
       _ ->
         add_error(changeset, :color, "invalid")
     end
+  end
+
+  defp normalize_color_params(params) when is_map(params) do
+    color_params = Map.get(params, "colors")
+    normalized_color_params = Enum.map(color_params, fn color -> %{"color" => color} end)
+    Map.put(params, "colors", normalized_color_params)
   end
 end

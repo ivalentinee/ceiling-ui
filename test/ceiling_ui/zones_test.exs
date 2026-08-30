@@ -1,4 +1,4 @@
-defmodule CeilingUI.ScenesTest do
+defmodule CeilingUI.ZonesTest do
   use CeilingUIWeb.ConnCase
 
   alias CeilingUI.Scenes.Storage, as: SceneStorage
@@ -9,32 +9,19 @@ defmodule CeilingUI.ScenesTest do
   setup do
     TestTransmitter.set_receiver(self())
 
-    # on_exit(fn ->
-    #   pid = Process.whereis(TestTransmitter)
-    #   if pid, do: Process.exit(pid, :kill)
-    # end)
-
     :ok
   end
 
-  test "Loads scenes from files without errors", %{conn: conn} do
+  test "Runs a scene in a zone", %{conn: conn} do
     SceneStorage.load_all()
 
-    conn = get(conn, ~p"/api/scenes")
-    assert response = json_response(conn, 200)
-
-    assert Enum.count(response) == 1
-  end
-
-  test "Runs a scene", %{conn: conn} do
-    SceneStorage.load_all()
-
-    conn = post(conn, ~p"/api/scenes/run", %{"name" => "basic scene"})
+    zone_name = "zone-1"
+    conn = post(conn, ~p"/api/zones/run", %{"zone" => zone_name, "scene" => "basic scene"})
     assert json_response(conn, 200) == %{"result" => "success"}
 
     assert {:ok, full_message_1} = TestTransmitter.wait_for_commit()
     messages = parse_messages(full_message_1)
-    assert Enum.count(messages) == expected_message_count()
+    assert Enum.count(messages) == expected_message_count(zone_name)
     second_line_r_values = get_values_by_line_and_color(messages, ?1, ?r)
     second_line_g_values = get_values_by_line_and_color(messages, ?1, ?g)
     second_line_b_values = get_values_by_line_and_color(messages, ?1, ?b)
@@ -46,11 +33,11 @@ defmodule CeilingUI.ScenesTest do
 
     assert {:ok, full_message_2} = TestTransmitter.wait_for_commit()
     messages = parse_messages(full_message_2)
-    assert Enum.count(messages) == expected_message_count()
+    assert Enum.count(messages) == expected_message_count(zone_name)
     second_line_r_values = get_values_by_line_and_color(messages, ?1, ?r)
     assert 0x00 == Enum.at(second_line_r_values, 0)
 
-    post(conn, ~p"/api/scenes/stop")
+    assert post(conn, ~p"/api/zones/stop", %{"zone" => zone_name})
   end
 
   # test "Changes a scene", %{conn: conn} do
@@ -71,6 +58,14 @@ defmodule CeilingUI.ScenesTest do
   #   post(conn, ~p"/api/scenes/stop")
   # end
 
+  test "Does not run an unknown scene", %{conn: conn} do
+    SceneStorage.load_all()
+
+    zone_name = "zone-1"
+    conn = post(conn, ~p"/api/zones/run", %{"zone" => zone_name, "scene" => "unknown scene"})
+    assert json_response(conn, 404) == %{"result" => "not_found"}
+  end
+
   defp parse_messages(full_message) when is_list(full_message) do
     full_message
     |> Enum.reverse()
@@ -84,8 +79,11 @@ defmodule CeilingUI.ScenesTest do
     |> Enum.reject(&(&1 == []))
   end
 
-  defp expected_message_count do
-    Enum.count(Application.get_env(:ceiling_ui, :config).layout.lines) * @color_count
+  defp expected_message_count(zone_name) when is_binary(zone_name) do
+    zone =
+      Enum.find(Application.get_env(:ceiling_ui, :config).layout.zones, &(&1.name == zone_name))
+
+    Enum.count(zone.lines) * @color_count
   end
 
   defp get_values_by_line_and_color(messages, line_number, color) do
@@ -103,16 +101,4 @@ defmodule CeilingUI.ScenesTest do
     |> String.split(",")
     |> Enum.map(&String.to_integer(&1, 10))
   end
-
-  # defp line_led_count(line_index) do
-  #   line = Enum.at(Application.get_env(:ceiling_ui, :config).layout.lines, line_index)
-
-  #   line.segments
-  #   |> Enum.map(& &1.length)
-  #   |> Enum.reduce(&+/2)
-  # end
-
-  # defp remove_separator(value_list) when is_list(value_list) do
-  #   Enum.filter(value_list, fn item -> item != ?, end)
-  # end
 end

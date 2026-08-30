@@ -13,7 +13,7 @@ defmodule CeilingUI.Application do
       {Phoenix.PubSub, name: CeilingUI.PubSub},
       Scenes.ETSStorage,
       Application.get_env(:ceiling_ui, :lgbt_50_transmitter),
-      CeilingUI.Player,
+      CeilingUI.Zones,
       CeilingUIWeb.Endpoint
     ]
 

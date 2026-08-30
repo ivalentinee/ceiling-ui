@@ -43,7 +43,7 @@ defmodule CeilingUI.Scenes.FileStorage do
 
   defp load_scene_from_path(path) do
     with {:ok, file} <- File.read(path),
-         {:ok, scene_json} <- Jason.decode(file),
+         {:ok, scene_json} <- decode(file, path),
          changeset <- Scene.changeset(%Scene{}, scene_json),
          {:ok, scene = %Scene{}} <- Changeset.apply_action(changeset, :insert) do
       Logger.info("Scene file '#{path}' successfully loaded")
@@ -62,12 +62,14 @@ defmodule CeilingUI.Scenes.FileStorage do
   defp list_files(dir_path) do
     with true <- File.dir?(dir_path),
          {:ok, files} <- File.ls(dir_path) do
-      json_filenames =
+      scene_filenames =
         files
-        |> Enum.filter(fn filename -> String.ends_with?(filename, ".json") end)
+        |> Enum.filter(fn filename ->
+          String.ends_with?(filename, ".json") || String.ends_with?(filename, ".toml")
+        end)
         |> Enum.map(&Path.join(dir_path, &1))
 
-      {:ok, json_filenames}
+      {:ok, scene_filenames}
     else
       false -> {:error, "Directory #{dir_path} does not exist"}
       error -> error
@@ -77,5 +79,12 @@ defmodule CeilingUI.Scenes.FileStorage do
   defp filename(name) when is_binary(name) do
     normalized_name = Regex.replace(~r/[^\p{L}0-9-+]/, name, "_")
     "#{normalized_name}.json"
+  end
+
+  defp decode(file, filename) do
+    case Path.extname(filename) do
+      ".toml" -> TomlElixir.decode(file)
+      ".json" -> Jason.decode(file)
+    end
   end
 end

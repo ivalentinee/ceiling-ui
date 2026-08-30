@@ -1,4 +1,4 @@
-defmodule CeilingUI.Player.SceneRunner.Compiler.Frame do
+defmodule CeilingUI.Zones.ZoneRunner.Render.Frame do
   use Ecto.Schema
 
   @primary_key false
@@ -9,6 +9,8 @@ defmodule CeilingUI.Player.SceneRunner.Compiler.Frame do
     field(:render_context, :map)
 
     embeds_many :lines, Line do
+      field(:number, :integer)
+
       embeds_many :led_rgb, LEDRGB do
         field(:r, :integer)
         field(:g, :integer)

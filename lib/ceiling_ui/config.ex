@@ -3,6 +3,8 @@ defmodule CeilingUI.Config do
 
   import Ecto.Changeset
 
+  alias CeilingUI.Utils.DisplayChangesetErrors
+
   @primary_key false
   @encodings ["binary", "characters"]
 
@@ -16,16 +18,23 @@ defmodule CeilingUI.Config do
 
   def load(filename) when is_binary(filename) do
     with {:ok, file} <- File.read(filename),
-         {:ok, config_json} <- Jason.decode(file, keys: :atoms),
-         changeset <- changeset(%__MODULE__{}, config_json),
+         {:ok, config_params} <- decode(file, filename),
+         changeset <- changeset(%__MODULE__{}, config_params),
          {:ok, config = %__MODULE__{}} <- apply_action(changeset, :insert) do
       {:ok, config}
     else
-      {:error, error = %Ecto.Changeset{}} ->
-        {:error, error}
+      {:error, changeset = %Ecto.Changeset{}} ->
+        {:error, :config_load_error, DisplayChangesetErrors.display_errors(changeset)}
 
       {:error, error} ->
-        {:error, error}
+        {:error, :config_load_error, error}
+    end
+  end
+
+  defp decode(file, filename) do
+    case Path.extname(filename) do
+      ".toml" -> TomlElixir.decode(file)
+      ".json" -> Jason.decode(file)
     end
   end
 

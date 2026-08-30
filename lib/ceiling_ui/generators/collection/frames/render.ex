@@ -1,31 +1,31 @@
 defmodule CeilingUI.Generators.Collection.Frames.Render do
+  alias CeilingUI.Config.Layout.Zone
   alias CeilingUI.Generators.Collection.Frames.Data
   alias CeilingUI.Generators.Shared.Colors
-  alias CeilingUI.Player.SceneRunner.Compiler
+  alias CeilingUI.Zones.ZoneRunner.Render.Frame
 
-  def render(%Data{frames: frames} = data, current_frame) do
+  def render(%Data{frames: frames} = data, %Zone{lines: layout_lines}, current_frame) do
     frame_index = get_next_frame_index(data, current_frame)
     scene_frame = Enum.at(frames, frame_index)
 
-    layout_lines = Application.get_env(:ceiling_ui, :config).layout.lines
-
-    leds_per_line =
+    rendered_lines =
       layout_lines
       |> Enum.with_index()
       |> Enum.map(&with_scene_frame_line(&1, scene_frame.lines))
       |> Enum.map(&Colors.leds_by_colors/1)
 
     render_context = %{frame_index: frame_index}
-    {leds_per_line, render_context}
+    frame = %Frame{lines: rendered_lines, render_context: render_context}
+    {:ok, frame}
   end
 
-  defp with_scene_frame_line({layout_line, index}, scene_frame_lines) do
-    {layout_line, Enum.at(scene_frame_lines, index)}
+  defp with_scene_frame_line({%Zone.Line{} = layout_line, line_index}, scene_frame_lines) do
+    {layout_line, Enum.at(scene_frame_lines, line_index)}
   end
 
   defp get_next_frame_index(_, nil), do: 0
 
-  defp get_next_frame_index(%Data{frames: frames}, %Compiler.Frame{
+  defp get_next_frame_index(%Data{frames: frames}, %Frame{
          render_context: %{frame_index: frame_index}
        })
        when is_number(frame_index) do
