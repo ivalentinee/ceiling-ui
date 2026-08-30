@@ -1,6 +1,6 @@
 defmodule CeilingUI.Generators.Shared.Colors do
   alias CeilingUI.Generators.Shared.Offset
-  alias CeilingUI.Zones.ZoneRunner.Render.Frame
+  alias CeilingUI.Runner.ZoneRunner.Render.Frame
 
   def leds_by_colors(
         {%{led_length: led_length, number: number} = _layout_line, nil = _frame_line}

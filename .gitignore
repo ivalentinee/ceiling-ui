@@ -21,6 +21,8 @@ erl_crash.dump
 
 # Temporary files, for example, from tests.
 /tmp/
+/test/support/data/scenes/*.toml
+/test/support/data/scenes/*.json
 
 # Ignore package tarball (built via "mix hex.build").
 ceiling_ui-*.tar

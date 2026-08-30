@@ -1,0 +1,17 @@
+name = "test scene"
+frame_timeout = 100
+
+[generator]
+name = "frames"
+
+[[generator.frames]]
+lines = [
+  {"colors" = ["#aaaaaa"]},
+  {"mode" = "blocks", "colors" = ["#bbbbbb"]},
+  {"colors" = ["#cccccc"]}
+]
+
+[[generator.frames]]
+lines = [
+  {"offset" = "10", "colors" = ["#dddddd"]},
+]

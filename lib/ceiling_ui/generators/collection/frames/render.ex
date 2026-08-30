@@ -2,7 +2,7 @@ defmodule CeilingUI.Generators.Collection.Frames.Render do
   alias CeilingUI.Config.Layout.Zone
   alias CeilingUI.Generators.Collection.Frames.Data
   alias CeilingUI.Generators.Shared.Colors
-  alias CeilingUI.Zones.ZoneRunner.Render.Frame
+  alias CeilingUI.Runner.ZoneRunner.Render.Frame
 
   def render(%Data{frames: frames} = data, %Zone{lines: layout_lines}, current_frame) do
     frame_index = get_next_frame_index(data, current_frame)

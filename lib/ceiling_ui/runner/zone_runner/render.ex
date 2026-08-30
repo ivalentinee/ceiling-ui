@@ -1,8 +1,8 @@
-defmodule CeilingUI.Zones.ZoneRunner.Render do
+defmodule CeilingUI.Runner.ZoneRunner.Render do
   alias CeilingUI.Config.Layout.Zone
   alias CeilingUI.LGBT50
   alias CeilingUI.Scenes.Scene
-  alias CeilingUI.Zones.ZoneRunner
+  alias CeilingUI.Runner.ZoneRunner
 
   def compile_frame_async(runner, generator, %Zone{} = zone, %Scene{} = scene, current_frame)
       when is_pid(runner) and is_atom(generator) do

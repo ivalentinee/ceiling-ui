@@ -1,4 +1,4 @@
-defmodule CeilingUI.Zones.ZoneRunner do
+defmodule CeilingUI.Runner.ZoneRunner do
   use GenServer
 
   alias CeilingUI.Scenes.Scene

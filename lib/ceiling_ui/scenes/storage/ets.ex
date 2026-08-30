@@ -1,4 +1,4 @@
-defmodule CeilingUI.Scenes.ETSStorage do
+defmodule CeilingUI.Scenes.Storage.ETS do
   use GenServer
 
   alias CeilingUI.Scenes.Scene

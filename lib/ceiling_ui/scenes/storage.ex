@@ -1,37 +1,46 @@
 defmodule CeilingUI.Scenes.Storage do
   require Logger
 
-  alias CeilingUI.Scenes.ETSStorage
-  alias CeilingUI.Scenes.FileStorage
   alias CeilingUI.Scenes.PubSub
   alias CeilingUI.Scenes.Scene
+  alias CeilingUI.Scenes.Storage.ETS, as: ETSStorage
+  alias CeilingUI.Scenes.Storage.File, as: FileStorage
 
   def all do
     ETSStorage.all()
   end
 
   def get(name) when is_binary(name) do
-    ETSStorage.find(name)
+    case ETSStorage.find(name) do
+      %Scene{} = scene -> {:ok, scene}
+      _ -> {:error, :not_found}
+    end
   end
 
-  def write(%Scene{} = scene, old_name \\ "") when is_binary(old_name) do
-    scene_dir_path = Application.get_env(:ceiling_ui, :scene_path)
+  def get_file(name) when is_binary(name) do
+    case ETSStorage.find(name) do
+      %Scene{} = scene -> FileStorage.read(scene)
+      _ -> {:error, :not_found}
+    end
+  end
 
-    case FileStorage.write(scene_dir_path, scene, old_name) do
-      {:ok, _} ->
-        PubSub.broadcast(%{scenes: %{update: scene.name}})
-        ETSStorage.delete(old_name)
-        {:ok, ETSStorage.update(scene)}
+  def write(file, type) when is_binary(file) and is_binary(type) do
+    with {:ok, scene} <- FileStorage.create(file, type) do
+      ETSStorage.add(scene)
+      {:ok, scene}
+    end
+  end
 
-      error ->
-        error
+  def remove(name) when is_binary(name) do
+    with {:ok, scene} <- get(name),
+         :ok <- FileStorage.remove(scene) do
+      ETSStorage.delete(scene.name)
+      {:ok, scene}
     end
   end
 
   def load_all do
-    scene_dir_path = Application.get_env(:ceiling_ui, :scene_path)
-
-    case FileStorage.load_all(scene_dir_path) do
+    case FileStorage.load_all() do
       {:ok, scenes} ->
         ETSStorage.clear()
         Enum.each(scenes, &ETSStorage.add/1)

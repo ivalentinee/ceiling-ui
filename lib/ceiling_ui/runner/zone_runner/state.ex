@@ -1,4 +1,4 @@
-defmodule CeilingUI.Zones.ZoneRunner.State do
+defmodule CeilingUI.Runner.ZoneRunner.State do
   alias CeilingUI.Config.Layout.Zone
   alias CeilingUI.Generators.Collection, as: Generators
   alias CeilingUI.Scenes.Scene

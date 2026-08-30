@@ -1,7 +1,7 @@
-defmodule CeilingUI.Zones.ZoneRunner.Timer do
+defmodule CeilingUI.Runner.ZoneRunner.Timer do
   use GenServer
 
-  alias CeilingUI.Zones.ZoneRunner
+  alias CeilingUI.Runner.ZoneRunner
 
   def start_link(runner, timeout) when is_pid(runner) and is_number(timeout) do
     GenServer.start_link(__MODULE__, {runner, timeout})

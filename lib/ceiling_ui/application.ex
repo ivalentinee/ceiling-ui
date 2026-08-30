@@ -11,9 +11,9 @@ defmodule CeilingUI.Application do
       CeilingUIWeb.Telemetry,
       {DNSCluster, query: Application.get_env(:ceiling_ui, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: CeilingUI.PubSub},
-      Scenes.ETSStorage,
+      Scenes.Storage.ETS,
       Application.get_env(:ceiling_ui, :lgbt_50_transmitter),
-      CeilingUI.Zones,
+      CeilingUI.Runner,
       CeilingUIWeb.Endpoint
     ]
 

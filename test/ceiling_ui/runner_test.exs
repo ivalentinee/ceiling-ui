@@ -1,20 +1,15 @@
-defmodule CeilingUI.ZonesTest do
-  use CeilingUIWeb.ConnCase
+defmodule CeilingUI.RunnerTest do
+  use CeilingUIWeb.ConnCase, async: false
 
-  alias CeilingUI.Scenes.Storage, as: SceneStorage
   alias CeilingUI.Test.LGBT50.Transmitter, as: TestTransmitter
-
-  @color_count 3
+  import CeilingUI.Test.LGBT50.Parse
 
   setup do
     TestTransmitter.set_receiver(self())
-
     :ok
   end
 
   test "Runs a scene in a zone", %{conn: conn} do
-    SceneStorage.load_all()
-
     zone_name = "zone-1"
     conn = post(conn, ~p"/api/zones/run", %{"zone" => zone_name, "scene" => "basic scene"})
     assert json_response(conn, 200) == %{"result" => "success"}
@@ -59,46 +54,8 @@ defmodule CeilingUI.ZonesTest do
   # end
 
   test "Does not run an unknown scene", %{conn: conn} do
-    SceneStorage.load_all()
-
     zone_name = "zone-1"
     conn = post(conn, ~p"/api/zones/run", %{"zone" => zone_name, "scene" => "unknown scene"})
     assert json_response(conn, 404) == %{"result" => "not_found"}
-  end
-
-  defp parse_messages(full_message) when is_list(full_message) do
-    full_message
-    |> Enum.reverse()
-    |> Enum.reduce([[]], fn char, [message | messages] ->
-      case char do
-        ?[ -> [[] | [message | messages]]
-        ?] -> [message | messages]
-        _ -> [[char | message] | messages]
-      end
-    end)
-    |> Enum.reject(&(&1 == []))
-  end
-
-  defp expected_message_count(zone_name) when is_binary(zone_name) do
-    zone =
-      Enum.find(Application.get_env(:ceiling_ui, :config).layout.zones, &(&1.name == zone_name))
-
-    Enum.count(zone.lines) * @color_count
-  end
-
-  defp get_values_by_line_and_color(messages, line_number, color) do
-    Enum.find_value(messages, fn message ->
-      [message_color, _, message_line_number, _, _offset, _ | values] = message
-
-      line_number == message_line_number && color == message_color &&
-        line_charlist_to_values(values)
-    end)
-  end
-
-  defp line_charlist_to_values(line_values_charlist) do
-    line_values_charlist
-    |> to_string()
-    |> String.split(",")
-    |> Enum.map(&String.to_integer(&1, 10))
   end
 end

@@ -11,15 +11,16 @@ defmodule CeilingUI.Scenes.Scene do
 
   embedded_schema do
     field(:name, :string)
+    field(:filename, :string)
     field(:frame_timeout, :integer)
     field(:generator, :map)
   end
 
   def changeset(struct, params) do
     struct
-    |> cast(params, [:name, :frame_timeout])
+    |> cast(params, [:name, :filename, :frame_timeout])
     |> cast_generator(params)
-    |> validate_required([:name, :frame_timeout, :generator])
+    |> validate_required([:name, :filename, :frame_timeout, :generator])
     |> validate_number(:frame_timeout, greater_than: 0)
   end
 

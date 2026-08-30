@@ -1,4 +1,4 @@
-defmodule CeilingUI.Zones.ZoneRunner.Render.Frame do
+defmodule CeilingUI.Runner.ZoneRunner.Render.Frame do
   use Ecto.Schema
 
   @primary_key false

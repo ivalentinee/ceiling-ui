@@ -1,7 +1,6 @@
-defmodule CeilingUI.Zones do
+defmodule CeilingUI.Runner do
   use Supervisor
 
-  alias CeilingUI.Scenes.Scene
   alias CeilingUI.Scenes.Storage, as: SceneStorage
 
   def start_link(init_arg) do
@@ -23,7 +22,7 @@ defmodule CeilingUI.Zones do
 
   def run_scene(zone_name, scene_name) when is_binary(zone_name) and is_binary(scene_name) do
     case SceneStorage.get(scene_name) do
-      %Scene{} = scene ->
+      {:ok, scene} ->
         __MODULE__.ZoneRunner.run_scene(String.to_existing_atom(zone_name), scene)
 
       _ ->

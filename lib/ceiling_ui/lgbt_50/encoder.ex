@@ -6,8 +6,8 @@ defmodule CeilingUI.LGBT50.Encoder do
   Sends color per message: `[r,<line number>,<offset = 0>,<comma-separated-values>]`, e.g. `[r,1,0,126,15,0][g,1,0,27,0,35][b,1,0,14,88,282]`
   """
 
-  alias CeilingUI.Zones.ZoneRunner.Render.Frame.Line
-  alias CeilingUI.Zones.ZoneRunner.Render.Frame.Line.LEDRGB
+  alias CeilingUI.Runner.ZoneRunner.Render.Frame.Line
+  alias CeilingUI.Runner.ZoneRunner.Render.Frame.Line.LEDRGB
 
   @begin_message ~c"["
   @end_message ~c"]"

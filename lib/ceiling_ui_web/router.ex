@@ -28,8 +28,10 @@ defmodule CeilingUIWeb.Router do
     post "/zones/run", ZoneController, :run
     post "/zones/stop", ZoneController, :stop
 
-    # get "/scenes", SceneController, :index
-    # post "/scenes/reload", SceneController, :reload
+    get "/scenes", SceneController, :index
+    get "/scenes/:name", SceneController, :get
+    post "/scenes", SceneController, :add
+    delete "/scenes/:name", SceneController, :remove
   end
 
   if Application.compile_env(:ceiling_ui, :dev_routes) do
