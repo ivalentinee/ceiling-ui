@@ -1,10 +1,23 @@
 defmodule CeilingUI.Scenes.Storage do
+  use GenServer
+
   require Logger
 
   alias CeilingUI.Scenes.PubSub
   alias CeilingUI.Scenes.Scene
   alias CeilingUI.Scenes.Storage.ETS, as: ETSStorage
   alias CeilingUI.Scenes.Storage.File, as: FileStorage
+
+  def start_link(_) do
+    GenServer.start_link(__MODULE__, nil, name: __MODULE__)
+  end
+
+  @impl true
+  def init(_) do
+    {:ok, table} = ETSStorage.init(nil)
+    load_all()
+    {:ok, table}
+  end
 
   def all do
     ETSStorage.all()

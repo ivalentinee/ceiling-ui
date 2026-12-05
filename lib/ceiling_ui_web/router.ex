@@ -18,7 +18,7 @@ defmodule CeilingUIWeb.Router do
   scope "/", CeilingUIWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", ZonesLive
   end
 
   scope "/api", CeilingUIWeb.API do

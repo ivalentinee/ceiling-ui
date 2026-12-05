@@ -32,6 +32,7 @@ ceiling_ui-*.tar
 
 # Ignore lgbt-50 config
 /config/lgbt_50.json
+/config/lgbt_50.toml
 
 # Ignore assets that are produced by build tools.
 /priv/static/assets/

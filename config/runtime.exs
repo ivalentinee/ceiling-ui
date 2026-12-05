@@ -2,11 +2,16 @@ import Config
 
 config :ceiling_ui,
        :lgbt_50_config_path,
-       Application.get_env(:ceiling_ui, :lgbt_50_config_path) ||
-         System.get_env("LGBT_50_CONF_PATH") || "config/lgbt_50.json"
+       System.get_env("LGBT_50_CONF_PATH") ||
+         Application.get_env(:ceiling_ui, :lgbt_50_config_path)
 
 {:ok, config} = CeilingUI.Config.load(Application.get_env(:ceiling_ui, :lgbt_50_config_path))
 config :ceiling_ui, :config, config
+
+config :ceiling_ui,
+       :scene_path,
+       System.get_env("SCENE_PATH") ||
+         Application.get_env(:ceiling_ui, :scene_path)
 
 if config_env() == :dev do
   # Reload browser tabs when matching files change.

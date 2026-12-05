@@ -1,0 +1,39 @@
+<div id="zones">
+  <%= Enum.map @zones, fn zone -> %>
+    <details
+      class="collapse collapse-arrow bg-base-100 border border-base-300 zone"
+      name={zone.zone.name}
+      open
+    >
+      <summary class="collapse-title text-xl font-semibold">{zone.zone.name}</summary>
+      <div class="collapse-content text-sm">
+        <div class="flex items-start justify-between gap-4 w-full">
+          <details
+            class="collapse collapse-arrow bg-base-100 border border-base-300"
+            name={"#{zone.zone.name} preview"}
+          >
+            <summary class="collapse-title font-semibold">Preview</summary>
+            <div class="collapse-content text-sm">
+              Not implemented
+            </div>
+          </details>
+
+          <button
+            class={"btn btn-xl btn-error m-0.5 #{if is_nil(zone.scene), do: "btn-disabled"}"}
+            phx-click="stop"
+            phx-value-zone={zone.zone.name}
+          >Stop</button>
+        </div>
+
+        <%= Enum.map @scenes, fn scene -> %>
+          <button
+            phx-click="run"
+            phx-value-zone={zone.zone.name}
+            phx-value-scene={scene.name}
+            class={"btn btn-xl mt-2 w-full scene #{if is_selected_scene(zone, scene), do: "btn-primary", else: "btn-neutral"}"}
+          >{scene.name}</button>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
+</div>

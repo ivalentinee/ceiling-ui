@@ -11,14 +11,11 @@ defmodule CeilingUI.Application do
       CeilingUIWeb.Telemetry,
       {DNSCluster, query: Application.get_env(:ceiling_ui, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: CeilingUI.PubSub},
-      Scenes.Storage.ETS,
+      Scenes.Storage,
       Application.get_env(:ceiling_ui, :lgbt_50_transmitter),
       CeilingUI.Runner,
       CeilingUIWeb.Endpoint
     ]
-
-    # TODO: move to some module startup
-    # spawn(fn -> Scenes.Storage.load_all() end)
 
     opts = [strategy: :one_for_one, name: CeilingUI.Supervisor]
     Supervisor.start_link(children, opts)

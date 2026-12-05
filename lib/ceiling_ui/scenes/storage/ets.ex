@@ -1,13 +1,6 @@
 defmodule CeilingUI.Scenes.Storage.ETS do
-  use GenServer
-
   alias CeilingUI.Scenes.Scene
 
-  def start_link(_) do
-    GenServer.start_link(__MODULE__, nil, name: __MODULE__)
-  end
-
-  @impl true
   def init(_) do
     table = :ets.new(__MODULE__, [:set, :public, :named_table])
     {:ok, table}

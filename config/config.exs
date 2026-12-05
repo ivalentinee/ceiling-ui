@@ -11,6 +11,9 @@ config :ceiling_ui,
   namespace: CeilingUI,
   generators: [timestamp_type: :utc_datetime]
 
+config :ceiling_ui, :lgbt_50_config_path, "config/lgbt_50.toml"
+config :ceiling_ui, :scene_path, "scenes"
+
 config :ceiling_ui, :lgbt_50_transmitter, CeilingUI.LGBT50.Transmitter
 
 # Configure the endpoint

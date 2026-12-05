@@ -2,11 +2,11 @@ defmodule CeilingUI.Runner.ZoneRunner do
   use GenServer
 
   alias CeilingUI.Scenes.Scene
-  # alias __MODULE__.Preview
   alias __MODULE__.Render
   alias __MODULE__.State
   alias __MODULE__.Timer
   alias CeilingUI.Config.Layout.Zone
+  alias CeilingUI.Runner.PubSub
 
   def start_link(name, %Zone{} = zone) when is_atom(name) do
     GenServer.start_link(__MODULE__, zone, name: name)
@@ -27,8 +27,8 @@ defmodule CeilingUI.Runner.ZoneRunner do
 
   def stop(pid) when is_pid(pid) or is_atom(pid), do: GenServer.cast(pid, :stop)
 
-  def current_scene_name(pid) when is_pid(pid) or is_atom(pid),
-    do: GenServer.call(pid, :current_scene_name)
+  def get_state(pid) when is_pid(pid) or is_atom(pid),
+    do: GenServer.call(pid, :get_state)
 
   @impl true
   def handle_cast({:run_scene, %Scene{} = scene}, state) do
@@ -40,6 +40,8 @@ defmodule CeilingUI.Runner.ZoneRunner do
     {:ok, timer} = Timer.start_link(self(), State.frame_timeout(scene))
     {:ok, first_frame} = Render.compile_frame(new_state.generator, new_state.zone, scene, nil)
     :ok = Timer.start(timer)
+
+    PubSub.broadcast(%{zone: state.zone.name, zone_state: new_state})
 
     {
       :noreply,
@@ -66,6 +68,7 @@ defmodule CeilingUI.Runner.ZoneRunner do
         )
 
       new_state = Map.put(state, :render, render)
+      PubSub.broadcast(%{zone: state.zone.name, zone_state: new_state})
       {:noreply, new_state}
     end
   end
@@ -89,24 +92,22 @@ defmodule CeilingUI.Runner.ZoneRunner do
   def handle_cast(_event, nil), do: {:noreply, nil}
 
   @impl true
-  def handle_call(:current_scene_name, _from, %State{scene: scene} = state) do
-    {:reply, scene.name, state}
+  def handle_call(:get_state, _from, state) do
+    {:reply, state, state}
   end
-
-  @impl true
-  def handle_call(:current_scene_name, _from, nil), do: {:reply, nil, nil}
 
   defp display_frame(%Render.Frame{} = compiled_frame) do
     transmitter().send_message(compiled_frame.lgbt_50_message)
     transmitter().commit()
-    # Preview.put_frame(compiled_frame)
   end
 
   defp reset(%State{} = state) do
     if is_pid(state.timer), do: Timer.stop(state.timer)
     if is_pid(state.render), do: Render.stop(state.render)
 
-    State.blank_state(state)
+    blank_state = State.blank_state(state)
+    PubSub.broadcast(%{zone: state.zone.name, zone_state: blank_state})
+    blank_state
   end
 
   defp transmitter do
