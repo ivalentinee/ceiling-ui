@@ -3,18 +3,33 @@
     <details
       class="collapse collapse-arrow bg-base-100 border border-base-300 zone"
       name={zone.zone.name}
-      open
+      {if Map.get(zone, :show), do: %{open: true}, else: %{}}
     >
-      <summary class="collapse-title text-xl font-semibold">{zone.zone.name}</summary>
+      <summary
+        class="collapse-title text-xl font-semibold"
+        phx-click="show"
+        phx-value-zone={zone.zone.name}
+        phx-value-show={!Map.get(zone, :show)}
+      >
+        {zone.zone.name}
+      </summary>
       <div class="collapse-content text-sm">
         <div class="flex items-start justify-between gap-4 w-full">
           <details
             class="collapse collapse-arrow bg-base-100 border border-base-300"
             name={"#{zone.zone.name} preview"}
+            {if Map.get(zone, :show_preview), do: %{open: true}, else: %{}}
           >
-            <summary class="collapse-title font-semibold">Preview</summary>
-            <div class="collapse-content text-sm">
-              Not implemented
+            <summary
+              class="collapse-title font-semibold"
+              phx-click="show_preview"
+              phx-value-zone={zone.zone.name}
+              phx-value-show_preview={!Map.get(zone, :show_preview)}
+            >
+              Preview
+            </summary>
+            <div class="collapse-content">
+              <CeilingUIWeb.ZonesLive.Preview.preview zone={zone.zone} frame={zone.frame} />
             </div>
           </details>
 

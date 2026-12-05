@@ -5,7 +5,11 @@ defmodule CeilingUIWeb.ZonesLive do
   alias CeilingUI.Scenes.Storage, as: SceneStorage
 
   def mount(_params, _session, socket) do
-    zones = Runner.subscribe()
+    zones =
+      Enum.map(Runner.subscribe(), fn zone ->
+        Map.merge(zone, %{show: true, show_preview: false})
+      end)
+
     scenes = SceneStorage.all()
 
     socket =
@@ -14,6 +18,16 @@ defmodule CeilingUIWeb.ZonesLive do
       |> assign(:scenes, scenes)
 
     {:ok, socket}
+  end
+
+  def handle_event("show", %{"zone" => zone} = params, socket) do
+    updated_zones = update_zone(socket.assigns.zones, zone, %{show: Map.get(params, "show")})
+    {:noreply, assign(socket, :zones, updated_zones)}
+  end
+
+  def handle_event("show_preview", %{"zone" => zone} = params, socket) do
+    updated_zones = update_zone(socket.assigns.zones, zone, %{show_preview: Map.get(params, "show_preview")})
+    {:noreply, assign(socket, :zones, updated_zones)}
   end
 
   def handle_event("run", %{"zone" => zone, "scene" => scene}, socket) do
@@ -27,14 +41,14 @@ defmodule CeilingUIWeb.ZonesLive do
   end
 
   def handle_info(%{zone: zone_name, zone_state: new_state}, socket) do
-    {:noreply, assign(socket, :zones, replace_zone_state(socket.assigns.zones, zone_name, new_state))}
+    {:noreply, assign(socket, :zones, update_zone(socket.assigns.zones, zone_name, new_state))}
   end
 
-  defp replace_zone_state(zones, zone_name, new_state) do
+  defp update_zone(zones, zone_name, new_state) do
     index = Enum.find_index(zones, fn %{zone: %{name: name}} -> name == zone_name end)
 
     if !is_nil(index) do
-      List.replace_at(zones, index, new_state)
+      List.replace_at(zones, index, Map.merge(Enum.at(zones, index), new_state))
     else
       zones
     end

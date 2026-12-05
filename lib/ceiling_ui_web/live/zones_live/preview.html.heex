@@ -1,0 +1,26 @@
+<div class="preview text-sm">
+  <svg
+    class="preview-svg"
+    viewBox={"0 0 #{subpixel(@zone.dimensions.x)} #{subpixel(@zone.dimensions.y)}"}
+  >
+    <%= for {line, line_index} <- Enum.with_index(@zone.lines) do %>
+      <line
+        class="background"
+        x1={subpixel(line.geometry.start.x)}
+        y1={subpixel(line.geometry.start.y)}
+        x2={subpixel(line.geometry.end.x)}
+        y2={subpixel(line.geometry.end.y)}
+        stroke-width={subpixel(1)}
+      />
+      <%= for led_index <- 0..(line.led_length - 1) do %>
+        <circle
+          class="led"
+          cx={led_x(line, led_index)}
+          cy={led_y(line, led_index)}
+          r={subpixel(1)}
+          fill={"##{hex_color(led_rgb(@frame, line_index, led_index))}"}
+        />
+      <% end %>
+    <% end %>
+  </svg>
+</div>

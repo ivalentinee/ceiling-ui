@@ -2,6 +2,7 @@
    https://tailwindcss.com/docs/configuration */
 
 @import "tailwindcss" source(none);
+@import "./preview.css";
 @source "../css";
 @source "../js";
 @source "../../lib/ceiling_ui_web";

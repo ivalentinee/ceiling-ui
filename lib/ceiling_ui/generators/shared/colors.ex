@@ -27,6 +27,7 @@ defmodule CeilingUI.Generators.Shared.Colors do
     led_rgb =
       for led_number <- 0..(led_length - 1) do
         block_number = div(led_number, block_size)
+        block_number = ceil(block_number, Enum.count(colors) - 1)
         color = Enum.at(colors, block_number)
         %Frame.Line.LEDRGB{r: color.r, g: color.g, b: color.b}
       end
@@ -41,5 +42,9 @@ defmodule CeilingUI.Generators.Shared.Colors do
     # NOTE: "led" is not implemented
     led_rgb = for _ <- 1..led_length, do: %Frame.Line.LEDRGB{r: 0, g: 0, b: 0}
     %Frame.Line{led_rgb: led_rgb, number: number}
+  end
+
+  defp ceil(number, target) do
+    if number > target, do: target, else: number
   end
 end

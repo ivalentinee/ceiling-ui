@@ -17,6 +17,7 @@ defmodule CeilingUI.Config.Layout do
       embeds_many :lines, Line do
         field(:number, :integer)
         field(:led_length, :integer)
+        field(:led_per_m, :integer)
 
         embeds_one :geometry, Geometry do
           embeds_one :start, Start do
@@ -57,10 +58,11 @@ defmodule CeilingUI.Config.Layout do
 
   def line_changeset(struct, params) do
     struct
-    |> cast(params, [:number, :led_length])
-    |> validate_required([:number, :led_length])
+    |> cast(params, [:number, :led_length, :led_per_m])
+    |> validate_required([:number, :led_length, :led_per_m])
     |> validate_number(:number, greater_than_or_equal_to: 0)
     |> validate_number(:led_length, greater_than: 0)
+    |> validate_number(:led_per_m, greater_than: 0)
     |> cast_embed(:geometry, with: &geometry_changeset/2, required: true)
   end
 

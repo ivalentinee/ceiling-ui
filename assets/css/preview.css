@@ -1,0 +1,9 @@
+.preview svg {
+  width: 500px;
+  height: 500px;
+}
+
+.preview line.background {
+  stroke: black;
+  stroke-linecap: round;
+}
