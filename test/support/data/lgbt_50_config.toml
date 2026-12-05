@@ -3,15 +3,35 @@ device_path = "/dev/null"
 
 [[layout.zones]]
 name = "zone-1"
-lines = [
-  { number = 0, led_length = 100 },
-  { number = 1, led_length = 50 },
-  { number = 3, led_length = 120 },
-  { number = 4, led_length = 120 }
-]
+dimensions.x = 50
+dimensions.y = 100
+[[layout.zones.lines]]
+number = 0
+led_length = 100
+geometry.start = { x = 0, y = 0 }
+geometry.end = { x = 50, y = 50 }
+[[layout.zones.lines]]
+number = 1
+led_length = 50
+geometry.start = { x = 0, y = 0 }
+geometry.end = { x = 50, y = 50 }
+[[layout.zones.lines]]
+number = 2
+led_length = 120
+geometry.start = { x = 0, y = 0 }
+geometry.end = { x = 50, y = 50 }
+[[layout.zones.lines]]
+number = 3
+led_length = 12
+geometry.start = { x = 0, y = 0 }
+geometry.end = { x = 50, y = 50 }
 
 [[layout.zones]]
 name = "zone-2"
-lines = [
-  { number = 3, led_length = 40 }
-]
+dimensions.x = 80
+dimensions.y = 80
+[[layout.zones.lines]]
+number = 4
+led_length = 40
+geometry.start = { x = 0, y = 0 }
+geometry.end = { x = 50, y = 50 }

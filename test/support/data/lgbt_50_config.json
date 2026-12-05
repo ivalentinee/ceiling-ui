@@ -2,22 +2,59 @@
   "min_frame_timeout": 15,
   "device_path": "/dev/null",
   "layout": {
-	"zones": [
-	  {
-		"name": "zone-1",
-		"lines": [
-		  { "number": 0, "led_length": 100 },
-		  { "number": 1, "led_length": 50 },
-		  { "number": 3, "led_length": 120 },
-		  { "number": 4, "led_length": 120 }
-		]
-	  },
-	  {
-		"name": "zone-2",
-		"lines": [
-		  { "number": 3, "led_length": 40 }
-		]
-	  }
-	]
+    "zones": [
+      {
+        "name": "zone-1",
+        "dimensions": {"x": 50, "y": 100},
+        "lines": [
+          {
+            "number": 0,
+            "led_length": 100,
+            "geometry": {
+              "end": {"x": 50, "y": 50},
+              "start": {"x": 0, "y": 0}
+            }
+          },
+          {
+            "led_length": 50,
+            "number": 1,
+            "geometry": {
+              "end": {"x": 50, "y": 50},
+              "start": {"x": 0, "y": 0}
+            }
+          },
+          {
+            "led_length": 120,
+            "number": 2,
+            "geometry": {
+              "end": {"x": 50, "y": 50},
+              "start": {"x": 0, "y": 0}
+            }
+          },
+          {
+            "led_length": 12,
+            "number": 3,
+            "geometry": {
+              "end": {"x": 50, "y": 50},
+              "start": {"x": 0, "y": 0}
+            }
+          }
+        ]
+      },
+      {
+        "name": "zone-2",
+        "dimensions": {"x": 80, "y": 80},
+        "lines": [
+          {
+            "led_length": 40,
+            "number": 4,
+            "geometry": {
+              "end": {"x": 50, "y": 50},
+              "start": {"x": 0, "y": 0}
+            }
+          }
+        ]
+      }
+    ]
   }
 }
